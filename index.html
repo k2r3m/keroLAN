@@ -43,6 +43,11 @@
       <div class="side-rule game-rule"></div>
       <div class="side-label">OYNA</div>
       <button class="nav-item game-nav-item" id="sidebarGame"><span class="nav-icon">◉</span> Pasoparola <span class="game-new">OYUN</span></button>
+      <button class="nav-item game-nav-item" id="sidebarWordCards"><span class="nav-icon">▤</span> Kelime kartları</button>
+      <div class="side-rule level-test-rule"></div>
+      <div class="side-label">SEVİYENİ ÖLÇ</div>
+      <button class="nav-item" id="sidebarLevelTest"><span class="nav-icon level-test-nav-icon">A↗</span> İngilizce seviyeni ölç</button>
+      <div class="level-test-sidebar-result hidden" id="levelTestLastResult"></div>
       <div class="sidebar-spacer"></div>
       <div class="streak-card">
         <div class="streak-top"><span class="streak-flame">✹</span><span class="streak-days" id="streakCount">3 gün</span></div>
@@ -67,7 +72,7 @@
       </header>
 
       <section class="welcome-row">
-        <div><div class="eyebrow"><span class="sparkle">✦</span> BUGÜN KÜÇÜK BİR ADIM</div><h1>İngilizceyi <em>hikâyelerle</em> keşfet.</h1><p class="welcome-copy">Oku, merak ettiğin kelimeye dokun, kendi hızında öğren.</p><button class="play-game-button" id="launchGame"><span>◉</span> Pasoparola oyna <b>→</b></button></div>
+        <div><div class="eyebrow"><span class="sparkle">✦</span> BUGÜN KÜÇÜK BİR ADIM</div><h1>İngilizceyi <em>hikâyelerle</em> keşfet.</h1><p class="welcome-copy">Oku, merak ettiğin kelimeye dokun, kendi hızında öğren.</p><div class="welcome-quick-actions"><button class="play-game-button" id="launchGame"><span>◉</span> Pasoparola oyna <b>→</b></button><button class="play-cards-button" id="launchWordCards"><span>▤</span> Kelime kartları <b>→</b></button></div></div>
         <div class="today-card"><span class="today-icon">☀</span><div><span class="today-label">BUGÜNÜN HEDEFİ</span><strong><span id="todayRead">1</span> / 2 hikâye</strong></div><div class="today-ring"><span id="todayRing">50%</span></div></div>
       </section>
 
@@ -83,12 +88,6 @@
         <div class="previous-daily-heading"><span class="previous-daily-mark">↶</span><div><b>Son gelen kelime</b><small>Bugünün yeni kelimesi saat 12.00’de açılana kadar burada kalır.</small></div><span class="previous-daily-date" id="previousDailyWordDate"></span></div>
         <div class="previous-daily-content"><div class="previous-daily-title"><h3 id="previousDailyWordName"></h3><span class="level-pill" id="previousDailyWordLevel"></span><span class="daily-word-type" id="previousDailyWordType"></span></div><p><b>Anlamı</b> <span id="previousDailyWordMeaning"></span></p><div class="previous-daily-example"><span>ÖRNEK CÜMLE</span><p id="previousDailyWordExample"></p><small id="previousDailyWordExampleTr"></small></div></div>
       </section>
-      <section class="level-test-promo" aria-labelledby="levelTestPromoTitle">
-        <div class="level-test-promo-icon" aria-hidden="true">A<span>↗</span></div>
-        <div class="level-test-promo-copy"><span>SEVİYE ÖLÇÜMÜ</span><h2 id="levelTestPromoTitle">İngilizce seviyeni ölç</h2><p>Kelime, dil bilgisi ve okuma sorularını çöz; yaklaşık CEFR seviyeni gör.</p><small>20 soru · yaklaşık 5 dk · konuşma yok</small><div class="level-test-last hidden" id="levelTestLastResult"></div></div>
-        <button class="level-test-launch" id="openLevelTest" type="button">Teste başla <span>→</span></button>
-      </section>
-
       <section class="library-section" aria-label="Hikâye kitaplığı">
         <div class="section-heading"><div><h2 id="sectionTitle">Senin için seçtiklerimiz</h2><p id="sectionSubtitle">Kısa okumalarla İngilizce pratiği yap.</p></div><label class="search-box"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.5 4.5"/></svg><input id="searchInput" type="search" placeholder="Hikâye ara..." aria-label="Hikâye ara" /></label></div>
         <div class="filter-row"><div class="filter-tabs" id="filterTabs"><button class="filter-tab active" data-filter="all">Tümü</button><button class="filter-tab" data-filter="short">Kısa okumalar</button><button class="filter-tab" data-filter="saved">Kaydettiklerim</button></div><div class="sort-wrap"><span>Seviye</span><select id="sortSelect" aria-label="Seviyeye göre sırala"><option value="easy">Kolaydan zora</option><option value="hard">Zordan kolaya</option></select><span class="sort-chevron">⌄</span></div></div>
@@ -136,7 +135,7 @@
   </div>
   <div class="study-backdrop hidden" id="studyBackdrop" role="dialog" aria-modal="true" aria-labelledby="studyHeading">
     <section class="study-modal">
-      <header class="study-header"><div><span>KELİME DEFTERİ</span><h2 id="studyHeading">Kelime çalışması</h2></div><button id="closeStudy" aria-label="Çalışmayı kapat">×</button></header>
+      <header class="study-header"><div><span id="studyModeLabel">KELİME DEFTERİ</span><h2 id="studyHeading">Kelime çalışması</h2></div><button id="closeStudy" aria-label="Çalışmayı kapat">×</button></header>
       <div class="study-progress" id="studyProgress"></div>
       <button class="study-card" id="studyCard" type="button" aria-expanded="false">
         <span class="study-card-inner">

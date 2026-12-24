@@ -630,6 +630,7 @@ let gameIndex = 0;
 let gameRecognition = null;
 let studyQueue = [];
 let studyIndex = 0;
+let studyMode = 'saved';
 let studyKnown = 0;
 let studyAgain = 0;
 let studyRevealed = false;
@@ -909,17 +910,48 @@ function openStudyWords() {
     showToast('Önce bir hikâyede kelimeye dokunup “Öğren” seç.');
     return;
   }
-  studyQueue = shuffled(savedWords.map((word) => {
+  const queue = shuffled(savedWords.map((word) => {
     const entry = vocabularyIndex.get(word.english.toLocaleLowerCase('en-US'));
     return { ...word, level: word.level || entry?.level || '', type: word.type || entry?.type || '' };
   }));
+  startStudySession(queue, 'saved');
+}
+
+function openRandomWordCards() {
+  const seen = new Set();
+  const uniqueEntries = vocabularyEntries.filter((entry) => {
+    const word = entry.word.toLocaleLowerCase('en-US');
+    if (!entry.meaning || !entry.definition || seen.has(word)) return false;
+    seen.add(word);
+    return true;
+  });
+  const levels = ['A1', 'A2', 'B1', 'B2', 'C1'];
+  const selected = levels.flatMap((level) => shuffled(uniqueEntries.filter((entry) => entry.level === level)).slice(0, 4));
+  if (selected.length < 20) {
+    showToast('Karışık kelime kartları yüklenemedi. Sayfayı yenileyip yeniden dene.');
+    return;
+  }
+  const queue = shuffled(selected.map((entry) => ({ english: entry.word, turkish: entry.meaning, level: entry.level, type: entry.type })));
+  startStudySession(queue, 'random');
+}
+
+function startStudySession(queue, mode) {
+  studyQueue = queue;
+  studyMode = mode;
   studyIndex = 0;
   studyKnown = 0;
   studyAgain = 0;
   studyRevealed = false;
+  $('#studyModeLabel').textContent = mode === 'random' ? 'RASTGELE KARIŞIK SEVİYELER' : 'KELİME DEFTERİ';
+  $('#studyHeading').textContent = mode === 'random' ? 'Kelime kartı oyunu' : 'Kelime çalışması';
   $('#studyBackdrop').classList.remove('hidden');
   document.body.style.overflow = 'hidden';
   renderStudyCard();
+}
+
+function restartStudySession() {
+  if (studyMode === 'random') openRandomWordCards();
+  else openStudyWords();
 }
 
 function advanceStudy(known) {
@@ -930,7 +962,9 @@ function advanceStudy(known) {
   if (studyIndex >= studyQueue.length) {
     $('#studyCard').classList.add('hidden');
     $('#studyActions').classList.add('hidden');
-    $('#studyFinishText').textContent = `${studyKnown} kelimeyi bildin, ${studyAgain} kelimeyi tekrar etmeyi seçtin. Kaydettiğin kelimeler defterinde kaldı.`;
+    $('#studyFinishText').textContent = studyMode === 'random'
+      ? `20 karışık karttan ${studyKnown} tanesini bildin, ${studyAgain} tanesini tekrar etmeyi seçtin.`
+      : `${studyKnown} kelimeyi bildin, ${studyAgain} kelimeyi tekrar etmeyi seçtin. Kaydettiğin kelimeler defterinde kaldı.`;
     $('#studyFinish').classList.remove('hidden');
     $('#studyProgress').textContent = `${studyQueue.length} / ${studyQueue.length} kelime`;
     return;
@@ -1529,6 +1563,8 @@ $('#savedWordsList').addEventListener('click', (event) => {
 $('#saveWord').addEventListener('click', toggleSavedWord);
 $('#inlineSaveWord').addEventListener('click', toggleSavedWord);
 $('#openStudyWords').addEventListener('click', openStudyWords);
+$('#launchWordCards').addEventListener('click', openRandomWordCards);
+$('#sidebarWordCards').addEventListener('click', openRandomWordCards);
 $('#closeStudy').addEventListener('click', closeStudyWords);
 $('#studyBackdrop').addEventListener('click', (event) => { if (event.target === $('#studyBackdrop')) closeStudyWords(); });
 $('#studyCard').addEventListener('click', () => { studyRevealed = !studyRevealed; renderStudyCard(); });
@@ -1536,8 +1572,8 @@ $('#studyPrev').addEventListener('click', () => moveStudyCard(-1));
 $('#studyNext').addEventListener('click', () => moveStudyCard(1));
 $('#studyAgain').addEventListener('click', () => advanceStudy(false));
 $('#studyKnown').addEventListener('click', () => advanceStudy(true));
-$('#restartStudy').addEventListener('click', openStudyWords);
-$('#openLevelTest').addEventListener('click', openLevelTest);
+$('#restartStudy').addEventListener('click', restartStudySession);
+$('#sidebarLevelTest').addEventListener('click', openLevelTest);
 $('#closeLevelTest').addEventListener('click', closeLevelTest);
 $('#levelTestBackdrop').addEventListener('click', (event) => { if (event.target === $('#levelTestBackdrop')) closeLevelTest(); });
 $('#startLevelTest').addEventListener('click', startLevelTest);

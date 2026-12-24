@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kerolan-shell-v6';
+const CACHE_NAME = 'kerolan-shell-v7';
 const APP_FILES = [
   './',
   './index.html',

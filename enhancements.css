@@ -123,5 +123,15 @@
 .level-test-breakdown-level{padding:3px 5px;border-radius:4px;font-size:8px;font-weight:800}
 .level-test-result-actions{display:flex;justify-content:center;gap:8px}
 .level-test-result-actions button:last-child{background:#55775c;color:#fff}
+.welcome-quick-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:15px}
+.welcome-quick-actions .play-game-button{margin-top:0}
+.play-cards-button{display:inline-flex;align-items:center;gap:9px;min-height:44px;border:1px solid #d8e4d7;border-radius:8px;background:#edf2e9;color:#4f7054;padding:11px 15px;font-size:12px;font-weight:800;cursor:pointer;transition:.15s}
+.play-cards-button:hover{background:#e2ecdf;transform:translateY(-1px)}
+.play-cards-button>span{font-size:17px}
+.play-cards-button b{margin-left:7px;font-size:15px}
+.level-test-rule{margin-top:18px;margin-bottom:14px}
+.level-test-nav-icon{display:grid;place-items:center;width:20px;height:20px;border:1px solid #d9e4d8;border-radius:6px;background:#edf2e9;color:#5c795f;font-size:8px;font-weight:800;letter-spacing:-.5px}
+.level-test-sidebar-result{margin:3px 8px 0 42px;color:#7a8d7b;font-size:8px;font-weight:700}
 @media(max-width:700px){.previous-daily-card{grid-template-columns:1fr;gap:10px}.previous-daily-content{padding:10px 0 0;border-left:0;border-top:1px solid #e0e5da}.level-test-promo{grid-template-columns:38px minmax(0,1fr);gap:10px;padding:13px}.level-test-promo-icon{width:36px;height:36px}.level-test-launch{grid-column:2;justify-self:start;margin-top:1px}.level-test-backdrop{padding:0;align-items:stretch}.level-test-modal{width:100%;max-height:100vh;border:0;border-radius:0;padding:17px 16px}.level-test-breakdown{gap:3px;padding:8px 4px}.level-test-breakdown>div{font-size:7px}.level-test-question h3{font-size:16px}}
+@media(max-width:700px){.welcome-quick-actions{gap:7px}.welcome-quick-actions button{min-height:40px;padding:9px 11px;font-size:10px}.welcome-quick-actions .play-game-button b,.play-cards-button b{margin-left:2px}}
 
