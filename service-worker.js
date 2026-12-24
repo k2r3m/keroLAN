@@ -1,11 +1,11 @@
-const CACHE_NAME = 'kerolan-shell-v7';
+const CACHE_NAME = 'kerolan-shell-v8';
 const APP_FILES = [
   './',
   './index.html',
   './styles.css',
   './enhancements.css',
   './vocabulary.js',
-  './app.js',
+  './app.js?v=9',
   './manifest.webmanifest',
   './icons/icon.svg',
   './icons/icon-192.png',

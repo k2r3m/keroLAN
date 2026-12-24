@@ -1134,6 +1134,16 @@ function startLevelTest() {
 
 function renderLevelTestQuestion() {
   const question = levelTestQuestions[levelTestIndex];
+  if (!question || !Array.isArray(question.options) || question.options.length < 2) {
+    $('#levelTestProgressText').textContent = 'Sorular yüklenemedi';
+    $('#levelTestQuestionArea').textContent = 'TEST AÇILAMADI';
+    $('#levelTestPrompt').textContent = 'Sorular yüklenemedi. Sayfayı yenileyip yeniden deneyebilirsin.';
+    $('#levelTestOptions').replaceChildren();
+    $('#levelTestFeedback').textContent = 'Bu sürümde test soruları açılamadı.';
+    $('#levelTestFeedback').classList.remove('hidden');
+    $('#levelTestNext').classList.add('hidden');
+    return;
+  }
   $('#levelTestProgressText').textContent = `${levelTestIndex + 1} / ${levelTestQuestions.length}`;
   $('#levelTestProgressLevel').textContent = question.level;
   $('#levelTestProgressLevel').className = `level-pill pill-${question.level} level-test-progress-level`;

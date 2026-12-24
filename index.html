@@ -31,6 +31,10 @@
         <button class="nav-item" data-category="facts"><span class="nav-icon">◈</span> Bilgi köşesi</button>
         <button class="nav-item" data-category="news"><span class="nav-icon">▤</span> Önemli haberler <span class="live-dot"></span></button>
       </nav>
+      <div class="side-rule level-test-rule"></div>
+      <div class="side-label">SEVİYENİ ÖLÇ</div>
+      <button class="nav-item" id="sidebarLevelTest"><span class="nav-icon level-test-nav-icon">A↗</span> İngilizce seviyeni ölç</button>
+      <div class="level-test-sidebar-result hidden" id="levelTestLastResult"></div>
       <div class="side-rule"></div>
       <div class="side-label">SEVİYELER</div>
       <div class="level-list" id="levelNav">
@@ -44,10 +48,6 @@
       <div class="side-label">OYNA</div>
       <button class="nav-item game-nav-item" id="sidebarGame"><span class="nav-icon">◉</span> Pasoparola <span class="game-new">OYUN</span></button>
       <button class="nav-item game-nav-item" id="sidebarWordCards"><span class="nav-icon">▤</span> Kelime kartları</button>
-      <div class="side-rule level-test-rule"></div>
-      <div class="side-label">SEVİYENİ ÖLÇ</div>
-      <button class="nav-item" id="sidebarLevelTest"><span class="nav-icon level-test-nav-icon">A↗</span> İngilizce seviyeni ölç</button>
-      <div class="level-test-sidebar-result hidden" id="levelTestLastResult"></div>
       <div class="sidebar-spacer"></div>
       <div class="streak-card">
         <div class="streak-top"><span class="streak-flame">✹</span><span class="streak-days" id="streakCount">3 gün</span></div>
@@ -158,13 +158,13 @@
     <section class="level-test-modal">
       <header class="level-test-header"><div><span>keroLAN · SEVİYE ÖLÇÜMÜ</span><h2 id="levelTestHeading">İngilizce seviyeni ölç</h2></div><button id="closeLevelTest" type="button" aria-label="Seviye testini kapat">×</button></header>
       <div class="level-test-intro" id="levelTestIntro"><div class="level-test-intro-art" aria-hidden="true">A1 <span>→</span> C1</div><h3>Hazır olduğunda başlayalım.</h3><p>Kelime, dil bilgisi ve kısa okuma sorularından oluşan 20 özgün soru var. Konuşma veya mikrofon kullanılmaz.</p><div class="level-test-note">Sonuç yaklaşık bir tahmindir; bu test konuşma ve yazma becerilerini ölçmez.</div><button id="startLevelTest" type="button">Teste başla <span>→</span></button></div>
-      <div class="level-test-question hidden" id="levelTestQuestionPanel"><div class="level-test-progress-row"><span id="levelTestProgressText">1 / 20</span><span class="level-test-progress-level" id="levelTestQuestionLevel">A1</span></div><div class="level-test-progress-track"><span id="levelTestProgressFill"></span></div><div class="level-test-question-meta" id="levelTestQuestionArea">KELİME</div><h3 id="levelTestPrompt"></h3><div class="level-test-options" id="levelTestOptions"></div><p class="level-test-feedback hidden" id="levelTestFeedback" aria-live="polite"></p><button class="level-test-next hidden" id="levelTestNext" type="button">Sonraki soru <span>→</span></button></div>
+      <div class="level-test-question hidden" id="levelTestQuestionPanel"><div class="level-test-progress-row"><span id="levelTestProgressText">1 / 20</span><span class="level-test-progress-level" id="levelTestProgressLevel">A1</span></div><div class="level-test-progress-track"><span id="levelTestProgressFill"></span></div><div class="level-test-question-meta" id="levelTestQuestionArea">KELİME</div><h3 id="levelTestPrompt"></h3><div class="level-test-options" id="levelTestOptions"></div><p class="level-test-feedback hidden" id="levelTestFeedback" aria-live="polite"></p><button class="level-test-next hidden" id="levelTestNext" type="button">Sonraki soru <span>→</span></button></div>
       <div class="level-test-result hidden" id="levelTestResult"><div class="level-test-result-badge" id="levelTestResultLevel">A1</div><span>TAHMİNİ SEVİYEN</span><h3 id="levelTestResultTitle"></h3><p id="levelTestResultSummary"></p><div class="level-test-breakdown" id="levelTestBreakdown"></div><div class="level-test-result-actions"><button id="restartLevelTest" type="button">Yeniden çöz</button><button id="finishLevelTest" type="button">Tamam</button></div></div>
     </section>
   </div>
   <div class="toast" id="toast" role="status"></div>
   <script src="vocabulary.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>
 
