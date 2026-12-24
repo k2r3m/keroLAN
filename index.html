@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f6f1" />
+  <meta name="description" content="Seviyene göre İngilizce hikâyeler oku, kelimelere dokunarak Türkçe anlamlarını öğren." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="keroLAN" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>keroLAN — İngilizce hikâyelerle öğren</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Gezinme">
+      <a class="brand" href="#top" aria-label="keroLAN ana sayfa">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 7.5c4.2-.9 7.3.1 9 2v15c-1.7-1.8-4.8-2.8-9-2V7.5Zm18 0c-4.2-.9-7.3.1-9 2v15c1.7-1.8 4.8-2.8 9-2V7.5Z"/><path d="M16 9.5v15"/></svg></span>
+        <span class="brand-name">kero<span>LAN</span></span>
+      </a>
+      <div class="side-label">KEŞFET</div>
+      <nav class="main-nav" id="categoryNav" aria-label="İçerik türleri">
+        <button class="nav-item is-active" data-category="all"><span class="nav-icon">✦</span> Tüm hikâyeler <span class="nav-count" id="allCount">16</span></button>
+        <button class="nav-item" data-category="story"><span class="nav-icon">◷</span> Günlük yaşam</button>
+        <button class="nav-item" data-category="tale"><span class="nav-icon">♧</span> Masallar</button>
+        <button class="nav-item" data-category="facts"><span class="nav-icon">◈</span> Bilgi köşesi</button>
+        <button class="nav-item" data-category="news"><span class="nav-icon">▤</span> Önemli haberler <span class="live-dot"></span></button>
+      </nav>
+      <div class="side-rule"></div>
+      <div class="side-label">SEVİYELER</div>
+      <div class="level-list" id="levelNav">
+        <button class="level-item" data-level="A1"><span class="level-bullet a1">A1</span><span>Başlangıç</span><span class="level-arrow">›</span></button>
+        <button class="level-item" data-level="A2"><span class="level-bullet a2">A2</span><span>Temel</span><span class="level-arrow">›</span></button>
+        <button class="level-item" data-level="B1"><span class="level-bullet b1">B1</span><span>Orta</span><span class="level-arrow">›</span></button>
+      </div>
+      <div class="side-rule game-rule"></div>
+      <div class="side-label">OYNA</div>
+      <button class="nav-item game-nav-item" id="sidebarGame"><span class="nav-icon">◉</span> Pasoparola <span class="game-new">OYUN</span></button>
+      <div class="sidebar-spacer"></div>
+      <div class="streak-card">
+        <div class="streak-top"><span class="streak-flame">✹</span><span class="streak-days" id="streakCount">3 gün</span></div>
+        <strong>Güzel gidiyorsun!</strong>
+        <p>Her gün 10 dakika İngilizce oku.</p>
+        <div class="streak-track"><span></span></div>
+        <div class="streak-caption"><span>Haftalık hedef</span><span>3 / 5 gün</span></div>
+      </div>
+      <div class="sidebar-footer"><span class="avatar">K</span><span><b>Öğrenme alanım</b><small>İlerleme kaydediliyor</small></span><span class="more">···</span></div>
+    </aside>
+
+    <main class="main-content" id="top">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Menüyü aç">☰</button>
+        <div class="breadcrumb"><span>Kitaplığım</span><span class="crumb-chevron">›</span><b id="breadcrumbCurrent">Tüm hikâyeler</b></div>
+        <div class="top-actions">
+          <button class="icon-button" id="savedToggle" aria-label="Kaydedilen kelimeler" title="Kaydedilen kelimeler"><svg viewBox="0 0 24 24"><path d="M6 4.8c0-.4.3-.8.8-.8h10.4c.4 0 .8.4.8.8V21l-6-3.5L6 21V4.8Z"/></svg><span class="saved-badge" id="savedBadge">0</span></button>
+          <button class="icon-button notification-button" id="notificationToggle" aria-label="Bildirimleri aç" title="Bildirimler"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-2.5 7.5-2.5 9h17C20.5 16.5 18 16 18 9Z"/><path d="M10 21h4"/></svg><span class="notification-badge hidden" id="notificationBadge">0</span></button>
+          <div class="notification-popover hidden" id="notificationPopover" role="dialog" aria-label="Bildirimler"><div class="notification-popover-head"><div><b>Bildirimler</b><small id="notificationCaption">Günlük öğrenme hatırlatmaları</small></div><button id="enableNotifications" class="enable-notifications">Bildirimleri aç</button></div><div class="notifications-list" id="notificationsList"><div class="notifications-empty">Henüz bildirim yok. Günlük kelimen saat 12.00’de burada görünür.</div></div></div>
+          <button class="profile-button"><span class="profile-avatar">K</span><span class="profile-name">Hesabım</span><span class="profile-caret">⌄</span></button>
+        </div>
+      </header>
+
+      <section class="welcome-row">
+        <div><div class="eyebrow"><span class="sparkle">✦</span> BUGÜN KÜÇÜK BİR ADIM</div><h1>İngilizceyi <em>hikâyelerle</em> keşfet.</h1><p class="welcome-copy">Oku, merak ettiğin kelimeye dokun, kendi hızında öğren.</p><button class="play-game-button" id="launchGame"><span>◉</span> Pasoparola oyna <b>→</b></button></div>
+        <div class="today-card"><span class="today-icon">☀</span><div><span class="today-label">BUGÜNÜN HEDEFİ</span><strong><span id="todayRead">1</span> / 2 hikâye</strong></div><div class="today-ring"><span id="todayRing">50%</span></div></div>
+      </section>
+
+      <section class="daily-word-card" id="dailyWordCard" aria-live="polite">
+        <div class="daily-word-icon"><span>12</span><small>PM</small></div>
+        <div class="daily-word-content"><div class="daily-word-eyebrow"><span>GÜNÜN KELİMESİ</span><span class="daily-word-schedule">HER GÜN · 12.00</span></div>
+          <div class="daily-word-wait" id="dailyWordWait"><h2>Yeni kelimen öğlen geliyor.</h2><p>Saat 12.00’de anlamı, seviyesi ve örnek cümlesiyle burada.</p><span id="dailyWordCountdown"></span></div>
+          <div class="daily-word-details hidden" id="dailyWordDetails"><div class="daily-word-title-row"><h2 id="dailyWordName"></h2><span class="level-pill" id="dailyWordLevel"></span><span class="daily-word-type" id="dailyWordType"></span></div><p class="daily-word-meaning"><b>Anlamı</b> <span id="dailyWordMeaning"></span></p><div class="daily-word-example"><span>ÖRNEK CÜMLE</span><p id="dailyWordExample"></p><small id="dailyWordExampleTr"></small></div></div>
+        </div>
+        <div class="daily-word-side"><span class="daily-calendar" id="dailyWordDate">BUGÜN</span><button id="dailyWordListen" class="daily-word-listen hidden" aria-label="Günlük kelimeyi seslendir">🔊 Dinle</button><span class="daily-word-star">✦</span></div>
+      </section>
+
+      <section class="library-section" aria-label="Hikâye kitaplığı">
+        <div class="section-heading"><div><h2 id="sectionTitle">Senin için seçtiklerimiz</h2><p id="sectionSubtitle">Kısa okumalarla İngilizce pratiği yap.</p></div><label class="search-box"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.5 4.5"/></svg><input id="searchInput" type="search" placeholder="Hikâye ara..." aria-label="Hikâye ara" /></label></div>
+        <div class="filter-row"><div class="filter-tabs" id="filterTabs"><button class="filter-tab active" data-filter="all">Tümü</button><button class="filter-tab" data-filter="short">Kısa okumalar</button><button class="filter-tab" data-filter="saved">Kaydettiklerim</button></div><div class="sort-wrap"><span>Seviye</span><select id="sortSelect" aria-label="Seviyeye göre sırala"><option value="easy">Kolaydan zora</option><option value="hard">Zordan kolaya</option></select><span class="sort-chevron">⌄</span></div></div>
+        <div class="story-grid" id="storyGrid" aria-live="polite"></div>
+        <div class="empty-state hidden" id="emptyState"><span>⌕</span><h3>Burada henüz hikâye yok</h3><p>Başka bir seviye veya kategori seçmeyi dene.</p></div>
+      </section>
+      <footer class="page-footer"><span>Her kelime yeni bir kapı açar.</span><span>keroLAN <i>·</i> Her gün biraz daha iyi</span></footer>
+    </main>
+
+    <aside class="right-rail" aria-label="Öğrenme paneli">
+      <div class="rail-heading"><div><span class="rail-kicker">ÖĞRENME MASASI</span><h2>Bugünkü keşfin</h2></div><span class="rail-spark">✳</span></div>
+      <div class="word-card" id="wordCard">
+        <div class="word-card-top"><span class="word-card-icon">Aa</span><span class="word-status">KELİME DEFTERİ</span><button id="clearWord" class="clear-word" aria-label="Çeviriyi temizle" title="Temizle">×</button></div>
+        <div class="word-placeholder" id="wordPlaceholder"><span class="tap-demo">tap</span><p>Bir hikâyede merak ettiğin İngilizce kelimeye dokun.</p><span class="word-hint">Türkçe anlamı burada görünecek.</span></div>
+        <div class="word-result hidden" id="wordResult"><div class="word-english" id="wordEnglish"></div><div class="word-pronunciation" id="wordPronunciation"></div><div class="translation-label">TÜRKÇESİ</div><div class="word-turkish" id="wordTurkish"></div><div class="word-actions"><button id="saveWord" class="save-word"><span>＋</span> Kelimeyi kaydet</button><button class="speak-word" id="speakWord" aria-label="Kelimeyi seslendir">🔊</button></div></div>
+      </div>
+      <div class="rail-tip"><span class="tip-icon">✧</span><div><b>Minik bir ipucu</b><p>Önce cümleyi kendin anlamaya çalış. Sonra kelimeye dokunup kontrol et.</p></div></div>
+      <div class="saved-section"><div class="saved-heading"><h3>Kaydettiğin kelimeler</h3><button id="viewSaved">Tümü <span>→</span></button></div><div id="savedWordsList" class="saved-words-list"><div class="saved-empty">Kaydettiğin kelimeler burada görünür.</div></div></div>
+      <div class="quick-note"><span>✦</span><div><b>Bugünün notu</b><p>Az ama düzenli pratik, uzun molalardan daha etkilidir.</p></div></div>
+    </aside>
+  </div>
+  <div class="reader-backdrop hidden" id="readerBackdrop" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <article class="reader-modal">
+      <header class="reader-header"><button class="reader-back" id="readerBack" aria-label="Hikâye listesine dön">← <span>Kitaplığa dön</span></button><div class="reader-controls"><button class="reader-listen" id="listenStory">🔊 <span>Dinle</span></button><button class="reader-close" id="closeReader" aria-label="Kapat">×</button></div></header>
+      <div class="reader-body"><div class="reader-meta"><span class="reader-level" id="readerLevel">A1</span><span id="readerCategory">Günlük yaşam</span><span>·</span><span id="readerMinutes">3 dk</span></div><h2 id="readerTitle"></h2><p class="reader-deck" id="readerDeck"></p><div class="reader-howto"><span><b>Kelimeye dokun</b> · kelime anlamı</span><span><b>Cümleye dokun</b> · cümle çevirisi</span></div><div class="reader-divider"></div><div class="reader-text" id="readerText"></div>
+        <div class="inline-translation hidden" id="inlineTranslation"><div><span class="inline-caption" id="inlineCaption">KELİME ANLAMI</span><button class="inline-close" id="inlineClose" aria-label="Çeviriyi kapat">×</button></div><strong id="inlineEnglish"></strong><span id="inlineTurkish"></span></div>
+        <div class="full-translation-tools"><button class="full-translation-toggle" id="toggleFullTranslation" aria-expanded="false">Hikâyenin tamamını çevir <span>↓</span></button></div>
+        <section class="full-translation hidden" id="fullTranslation" aria-live="polite"><div class="full-translation-heading"><span>HİKÂYENİN TÜRKÇE ÇEVİRİSİ</span><span>ANLAMA KONTROLÜ</span></div><div id="fullTranslationText"></div></section>
+        <div class="reader-end"><span>Güzel okudun. Bir kelime daha öğrenmeye hazır mısın?</span><button class="done-reading" id="doneReading">Okumayı tamamla <span>→</span></button></div>
+        <div class="source-note hidden" id="sourceNote"></div>
+      </div>
+    </article>
+  </div>
+  <div class="game-backdrop hidden" id="gameBackdrop" role="dialog" aria-modal="true" aria-labelledby="gameTitle">
+    <section class="game-modal">
+      <header class="game-header"><a class="game-brand"><span class="game-brand-mark">◉</span> PASOPAROLA <span class="game-brand-note">· İngilizce kelime oyunu</span></a><button class="game-close" id="closeGame" aria-label="Oyunu kapat">×</button></header>
+      <div class="game-body">
+        <div class="game-intro"><div><div class="game-eyebrow">KELİME ÇEMBERİ</div><h2 id="gameTitle">Hazır mısın?</h2><p>İpucunu oku, İngilizce cevabı yaz. Takıldığında pas geçebilirsin.</p></div><div class="game-level-picker" id="gameLevels"><button class="game-level active" data-game-level="A1">A1 <small>Kolay</small></button><button class="game-level" data-game-level="A2">A2 <small>Temel</small></button><button class="game-level" data-game-level="B1">B1 <small>Orta</small></button></div></div>
+        <div class="game-layout"><div class="wheel-wrap"><div class="letter-ring" id="letterRing"><div class="wheel-center"><span class="wheel-caption">DOĞRU</span><strong id="gameScore">0</strong><span class="wheel-total">/ 10</span><div class="wheel-progress"><span id="wheelProgress"></span></div></div></div><div class="wheel-legend"><span><i class="legend-current"></i>Sıradaki</span><span><i class="legend-correct"></i>Bildin</span><span><i class="legend-skip"></i>Pas geçtin</span></div></div>
+          <div class="question-panel" id="questionPanel"><div class="question-topline"><span class="question-level" id="questionLevel">A1</span><span class="question-number" id="questionNumber">1 / 10</span></div><div class="question-letter" id="questionLetter">A</div><div class="question-clue-label">İPUCU</div><div class="question-clue-wrap"><p class="question-clue" id="questionClue" tabindex="0" aria-label="İpucunun Türkçe çevirisini göster"></p><button class="clue-translate" id="translateClue" type="button">İpucunu çevir <span>↳</span></button></div><div class="clue-translation hidden" id="clueTranslation" aria-live="polite"><span>İPUCUNUN TÜRKÇESİ</span><p id="clueTranslationText"></p></div><div class="answer-label">CEVABIN</div><div class="answer-row"><input id="gameAnswer" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="İngilizce kelimeyi yaz..." aria-label="İngilizce cevabını yaz" /><button id="gameMic" class="game-mic" type="button" aria-label="Mikrofonu aç" title="İstersen cevabını sesli söyle">🎙</button></div><div class="game-feedback" id="gameFeedback" aria-live="polite"></div><div class="game-actions"><button id="submitAnswer" class="submit-answer">Cevapla <span>↵</span></button><button id="skipAnswer" class="skip-answer">Pas geç <span>→</span></button></div><p class="mic-note" id="micNote">Yazmak varsayılan. Mikrofonu istersen kullanabilirsin.</p></div>
+        </div>
+        <div class="game-finish hidden" id="gameFinish"><div class="finish-icon">✦</div><div><b id="finishTitle">Tur tamamlandı!</b><p id="finishText"></p></div><button id="retrySkipped" class="retry-skipped">Pas geçtiklerini dene <span>↻</span></button></div>
+      </div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
