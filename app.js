@@ -134,85 +134,162 @@ const stories = [
       'On Friday, Deniz takes a train to visit his cousin in another town. He checks the departure time and finds his seat by the window. During the trip, fields, small villages, and a wide river pass by. A child across the aisle points to a flock of birds.',
       'Deniz writes the names of places in his notebook. When the train stops, his cousin is waiting on the platform. They walk to a bakery and plan a route to the old bridge. Deniz enjoys the visit, but he also likes the quiet ride home.'
     ]
+  },
+  {
+    id: 'before-school', level: 'A1', category: 'story', categoryName: 'Günlük yaşam', minutes: 3, words: 91,
+    title: 'Getting Ready for School', deck: 'Ece ve kardeşi, sakin bir okul sabahı için hazırlanıyor.', art: 'morning', emoji: '🎒',
+    paragraphs: [
+      'On Monday, Ece wakes up when her alarm rings. She gets dressed and makes her bed. Her father puts toast and an apple on the table.',
+      'Ece fills her water bottle and checks her school bag. She walks to the bus stop with her brother. The bus arrives on time, and they start the day calmly.'
+    ]
+  },
+  {
+    id: 'after-school-snack', level: 'A1', category: 'story', categoryName: 'Günlük yaşam', minutes: 3, words: 90,
+    title: 'A Snack After School', deck: 'Arda, okuldan sonra kardeşiyle küçük bir atıştırmalık hazırlıyor.', art: 'market', emoji: '🍎',
+    paragraphs: [
+      'After school, Arda feels hungry. He washes an apple and cuts it into small pieces. His sister makes a cup of milk.',
+      'They sit at the kitchen table and talk about their day. Arda tells her about a fun science lesson. Then he puts his books away and gets ready for homework.'
+    ]
+  },
+  {
+    id: 'busy-saturday', level: 'A2', category: 'story', categoryName: 'Günlük yaşam', minutes: 4, words: 105,
+    title: 'A Busy Saturday at Home', deck: 'Derya ve kardeşi ev işlerini paylaşarak hafta sonuna hazırlanıyor.', art: 'home', emoji: '🧹',
+    paragraphs: [
+      'On Saturday morning, Derya writes a short list of chores. She waters the plants while her brother sorts the laundry. They tidy the living room before their grandparents visit.',
+      'After lunch, Derya walks to the shop to buy bread. Her brother stays home and sets the table. When the family arrives, everything is ready.'
+    ]
+  },
+  {
+    id: 'cooking-soup', level: 'A2', category: 'story', categoryName: 'Günlük yaşam', minutes: 4, words: 110,
+    title: 'Making Soup Together', deck: 'Emir ve teyzesi akşam yemeği için sebze çorbası hazırlıyor.', art: 'market', emoji: '🥣',
+    paragraphs: [
+      'Emir and his aunt decide to make vegetable soup for dinner. They wash carrots and potatoes, then cut them carefully. His aunt explains why the vegetables should be cooked slowly.',
+      'Emir stirs the pot and sets the timer. While they wait, they prepare bread and a small salad. The soup smells wonderful, and they share the meal together.'
+    ]
+  },
+  {
+    id: 'lunch-break', level: 'B1', category: 'story', categoryName: 'Günlük yaşam', minutes: 4, words: 122,
+    title: 'A Lunch Break with a Friend', deck: 'Zeynep kısa bir öğle arasında arkadaşına destek oluyor.', art: 'hobby', emoji: '☕',
+    paragraphs: [
+      'During her lunch break, Zeynep meets a friend at a quiet café. They both have a busy week, so they choose a simple meal. Her friend explains a problem with a new project.',
+      'Zeynep listens and asks what kind of help would be useful. Together, they make a short plan for the afternoon. The conversation is brief, but her friend feels less worried. They promise to check in again after work.'
+    ]
+  },
+  {
+    id: 'new-neighbor', level: 'B1', category: 'story', categoryName: 'Günlük yaşam', minutes: 4, words: 124,
+    title: 'Meeting a New Neighbor', deck: 'Kerem yeni taşınan komşularına yardım ederek tanışıyor.', art: 'team', emoji: '📦',
+    paragraphs: [
+      'When a new family moves into the flat upstairs, Kerem decides to welcome them. He knocks on their door and introduces himself. The parents are carrying boxes, so he offers to help.',
+      'They carry a lamp and two bags into the living room. Later, the family invites him for tea. They talk about nearby shops and the best bus route. By the end of the evening, the building feels friendlier.'
+    ]
+  },
+  {
+    id: 'balanced-workday', level: 'B2', category: 'story', categoryName: 'Günlük yaşam', minutes: 5, words: 142,
+    title: 'A Balanced Workday', deck: 'Selin dikkatini koruyup beklenmedik işleri plana göre yönetiyor.', art: 'library', emoji: '🗓️',
+    paragraphs: [
+      'Selin begins her workday by reviewing three priorities instead of opening every message at once. She blocks time for a difficult report and turns off unnecessary alerts. When a colleague asks for help, she agrees on a brief meeting later in the morning.',
+      'At lunch, she steps outside for a walk rather than eating at her desk. Unexpected requests still appear, but she adjusts the schedule without losing sight of her main task. Before finishing, she writes down what remains and chooses a realistic first step for tomorrow. This routine helps her work steadily without letting the day take over.'
+    ]
+  },
+  {
+    id: 'moving-day', level: 'B2', category: 'story', categoryName: 'Günlük yaşam', minutes: 5, words: 136,
+    title: 'Moving Into a New Flat', deck: 'Deniz ve arkadaşları taşınma gününü planlı biçimde geçiriyor.', art: 'train', emoji: '🪴',
+    paragraphs: [
+      'On moving day, Deniz labels each box before the furniture leaves his old flat. His friends arrive early, and they agree to carry the heavier items together. The lift is small, so they protect the corners and take several careful trips.',
+      'At the new place, Deniz checks that the water and electricity work. After unpacking the essentials, everyone sits on the floor for a simple meal. The apartment is still untidy, yet it already feels like a fresh start.'
+    ]
+  },
+  {
+    id: 'community-garden', level: 'C1', category: 'story', categoryName: 'Günlük yaşam', minutes: 6, words: 148,
+    title: 'Making Room for a Community Garden', deck: 'Bir mahalle bahçesi, komşuların birlikte çalışmasına alan açıyor.', art: 'bees', emoji: '🌱',
+    paragraphs: [
+      'Residents of a crowded neighborhood have turned an unused lot into a shared garden. At first, the proposal seemed ambitious because the soil was poor and nobody knew who would maintain the space. Instead of abandoning the idea, volunteers tested the ground and divided the work into manageable tasks.',
+      'Some planted herbs, while others built raised beds from reclaimed wood. The project has improved access to fresh produce and given neighbors a reason to meet. More unexpectedly, it has also created a common space where disagreements can be discussed face to face. The garden now demonstrates how a modest local effort can strengthen a community over time.'
+    ]
   }
 ];
 
-const gameRounds = {
-  A1: [
-    ['A', 'apple', 'A round fruit. It can be red or green.'],
-    ['B', 'book', 'You read this. It has pages and a cover.'],
-    ['C', 'cat', 'A small pet that says “meow”.'],
-    ['D', 'door', 'You open this to enter a room.'],
-    ['E', 'egg', 'A food from a chicken. It is often eaten at breakfast.'],
-    ['F', 'friend', 'A person you like and enjoy spending time with.'],
-    ['G', 'green', 'The color of many leaves and grass.'],
-    ['H', 'happy', 'You feel this when something good happens.'],
-    ['I', 'ice', 'Water becomes this when it is very cold.'],
-    ['J', 'jump', 'To push yourself up from the ground with your feet.']
-  ],
-  A2: [
-    ['K', 'kitchen', 'The room where people prepare and cook food.'],
-    ['L', 'library', 'A place where you can borrow books.'],
-    ['M', 'mountain', 'A very high hill.'],
-    ['N', 'neighbor', 'A person who lives near your home.'],
-    ['O', 'ocean', 'A very large area of salty water.'],
-    ['P', 'pocket', 'A small fabric space in clothes for carrying things.'],
-    ['Q', 'quiet', 'Making very little noise.'],
-    ['R', 'recipe', 'Instructions that tell you how to cook a dish.'],
-    ['S', 'schedule', 'A list that shows when events or activities happen.'],
-    ['T', 'travel', 'To go from one place to another, often for a visit.']
-  ],
-  B1: [
-    ['A', 'advice', 'An idea or suggestion that may help someone.'],
-    ['B', 'borrow', 'To take and use something, then give it back.'],
-    ['C', 'curious', 'Wanting to learn more about something.'],
-    ['D', 'describe', 'To say what a person, place, or thing is like.'],
-    ['E', 'effort', 'The energy you use to do something difficult.'],
-    ['F', 'flexible', 'Able to change plans or work in different ways.'],
-    ['G', 'goal', 'Something you hope to achieve.'],
-    ['H', 'healthy', 'In good physical condition; not ill.'],
-    ['I', 'include', 'To make someone or something part of a group.'],
-    ['J', 'journey', 'A trip from one place to another.']
-  ]
+const storyTitleTranslations = {
+  'morning-walk': 'Sabah yürüyüşü',
+  'clever-fox': 'Akıllı tilki',
+  'lion-mouse': 'Aslan ve fare',
+  'new-hobby': 'Yeni bir uğraş',
+  'bees-flowers': 'Arılar ve çiçekler',
+  'rainbow-light': 'Gökkuşağı nasıl oluşur?',
+  'trade-truce': 'ABD ve Çin ticaret arasını uzatıyor',
+  'myanmar-ceasefire': 'Myanmar’da Noel için çatışmalara ara',
+  'market-day': 'Pazarda bir gün',
+  'library-after-school': 'Kütüphaneye ziyaret',
+  'paper-boat': 'Noah ve kâğıt tekne',
+  'moon-phases': 'Ay neden farklı görünür?',
+  'lost-lantern': 'Ormandaki fener',
+  'autumn-leaves': 'Yapraklar neden renk değiştirir?',
+  'class-project': 'Park için bir proje',
+  'train-ride': 'Pencere kenarı koltuğu',
+  'before-school': 'Okula hazırlanmak',
+  'after-school-snack': 'Okuldan sonra atıştırmalık',
+  'busy-saturday': 'Evde yoğun bir cumartesi',
+  'cooking-soup': 'Birlikte çorba yapmak',
+  'lunch-break': 'Bir arkadaşla öğle arası',
+  'new-neighbor': 'Yeni bir komşuyla tanışmak',
+  'balanced-workday': 'Dengeli bir çalışma günü',
+  'moving-day': 'Yeni bir eve taşınmak',
+  'community-garden': 'Mahalle bahçesine yer açmak'
+};
+
+const gameWordPacks = {
+  easy: ['apple', 'bank', 'cake', 'dance', 'egg', 'father', 'game', 'homework', 'idea', 'juice', 'kitchen', 'learn', 'market', 'night', 'office'],
+  medium: ['ability', 'behaviour', 'cause', 'decision', 'effect', 'field', 'gallery', 'habit', 'increase', 'journalist', 'knee', 'laptop', 'manage', 'network', 'opportunity'],
+  hard: ['acknowledge', 'balance', 'coherent', 'deliberate', 'emerge', 'fluctuate', 'generation', 'hypothesis', 'inevitable', 'justify', 'keyboard', 'laboratory', 'maintain', 'negotiate', 'outcome']
 };
 
 const gameClueTranslations = {
-  A1: [
-    'Yuvarlak bir meyve. Kırmızı veya yeşil olabilir.',
-    'Bunu okursun. Sayfaları ve bir kapağı vardır.',
-    '“Miyav” diyen küçük bir evcil hayvan.',
-    'Bir odaya girmek için bunu açarsın.',
-    'Tavuktan gelen bir yiyecek. Genellikle kahvaltıda yenir.',
-    'Sevdiğin ve birlikte vakit geçirmekten hoşlandığın kişi.',
-    'Birçok yaprağın ve çimin rengi.',
-    'Güzel bir şey olduğunda böyle hissedersin.',
-    'Su çok soğuk olduğunda buna dönüşür.',
-    'Ayaklarınla yerden yukarı doğru sıçramak.'
-  ],
-  A2: [
-    'İnsanların yemek hazırlayıp pişirdiği oda.',
-    'Ödünç kitap alabileceğin bir yer.',
-    'Çok yüksek bir tepe.',
-    'Evinin yakınında yaşayan kişi.',
-    'Çok geniş bir tuzlu su alanı.',
-    'Eşyalara koymak için kıyafetlere dikilmiş küçük kumaş bölme.',
-    'Çok az ses çıkaran.',
-    'Bir yemeğin nasıl pişirileceğini anlatan yönergeler.',
-    'Etkinliklerin veya aktivitelerin ne zaman olacağını gösteren liste.',
-    'Genellikle ziyaret etmek için bir yerden başka bir yere gitmek.'
-  ],
-  B1: [
-    'Birine yardımcı olabilecek fikir veya öneri.',
-    'Bir şeyi alıp kullanmak ve sonra geri vermek.',
-    'Bir şey hakkında daha fazlasını öğrenmek istemek.',
-    'Bir kişinin, yerin veya şeyin nasıl olduğunu anlatmak.',
-    'Zor bir şeyi yapmak için harcadığın enerji.',
-    'Planları değiştirebilen veya farklı şekillerde çalışabilen.',
-    'Ulaşmayı umduğun bir şey.',
-    'Fiziksel olarak iyi durumda olmak; hasta olmamak.',
-    'Birini veya bir şeyi bir grubun parçası yapmak.',
-    'Bir yerden başka bir yere yapılan yolculuk.'
-  ]
+  apple: 'Kırmızı veya yeşil olabilen yuvarlak bir meyve.',
+  bank: 'İnsanların oturabildiği, genellikle parkta bulunan uzun koltuk.',
+  cake: 'Özel günlerde sıkça yenilen tatlı ve fırında pişmiş yiyecek.',
+  dance: 'Müzikle birlikte yapılan ritmik vücut hareketleri.',
+  egg: 'Tavuktan gelen ve kahvaltıda sıkça yenen yiyecek.',
+  father: 'Bir çocuğun erkek ebeveyni.',
+  game: 'Eğlenmek veya yarışmak için oynanan etkinlik.',
+  homework: 'Öğrencinin okuldan sonra tamamlaması gereken çalışma.',
+  idea: 'Bir kişinin zihninde oluşan düşünce veya plan.',
+  juice: 'Meyve veya sebzeden elde edilen içecek.',
+  kitchen: 'Yemeklerin hazırlandığı ve pişirildiği oda.',
+  learn: 'Çalışma veya deneyim yoluyla yeni bilgi edinmek.',
+  market: 'Yiyeceklerin ve başka ürünlerin alınıp satıldığı yer.',
+  night: 'Akşamdan sabaha kadar süren karanlık zaman.',
+  office: 'İnsanların işlerini yaptığı çalışma yeri.',
+  ability: 'Bir şeyi başarıyla yapmaya yarayan güç veya beceri.',
+  behaviour: 'Bir kişinin belirli bir durumda nasıl davrandığı.',
+  cause: 'Bir olaya veya duruma yol açan şey.',
+  decision: 'Düşünüp seçenekler arasından birini seçme sonucu.',
+  effect: 'Bir olayın veya eylemin oluşturduğu sonuç.',
+  field: 'Üzerinde ekin yetiştirilen geniş açık arazi.',
+  gallery: 'Sanat eserlerinin sergilendiği yer.',
+  habit: 'Sık sık tekrarlanan ve zamanla alışkanlık olan davranış.',
+  increase: 'Sayı, miktar veya boyut bakımından büyümek ya da büyütmek.',
+  journalist: 'Haberleri araştırıp yazan veya sunan kişi.',
+  knee: 'Bacağın ortasında bükülmesini sağlayan eklem.',
+  laptop: 'Taşınabilen ve pille çalışabilen küçük bilgisayar.',
+  manage: 'Bir işi veya durumu başarıyla yürütmek ya da kontrol etmek.',
+  network: 'Birbirine bağlı insan, bilgisayar veya sistemler grubu.',
+  opportunity: 'Bir şeyi yapmak için uygun veya elverişli durum.',
+  acknowledge: 'Bir şeyin doğru olduğunu kabul etmek veya birini tanımak.',
+  balance: 'Farklı şeylerin dengeli veya uyumlu durumda olması.',
+  coherent: 'Fikirleri birbiriyle uyumlu, açık ve mantıklı olan.',
+  deliberate: 'Kasıtlı olarak veya dikkatlice düşünerek yapılan.',
+  emerge: 'Gizli ya da belirsiz durumdan görünür hâle gelmek.',
+  fluctuate: 'Zaman içinde yükselip alçalmak veya değişkenlik göstermek.',
+  generation: 'Yaklaşık aynı zamanda doğmuş ve yaşayan insanlar grubu.',
+  hypothesis: 'Araştırma yoluyla sınanabilecek açıklama veya varsayım.',
+  inevitable: 'Kaçınılması mümkün olmayan.',
+  justify: 'Bir karar veya davranış için geçerli nedenler sunmak.',
+  knowledge: 'Öğrenme veya deneyim yoluyla edinilmiş bilgi.',
+  keyboard: 'Bilgisayara harf ve sayı yazmak için kullanılan tuşlar.',
+  laboratory: 'Bilimsel deneylerin ve araştırmaların yapıldığı oda veya bina.',
+  maintain: 'Bir şeyi aynı durumda sürdürmek veya korumak.',
+  negotiate: 'Anlaşmaya varmak amacıyla görüşme yapmak.',
+  outcome: 'Bir eylem veya sürecin sonunda ortaya çıkan sonuç.'
 };
 
 const sentenceTranslations = {
@@ -377,6 +454,82 @@ const sentenceTranslations = {
     'Tren durduğunda kuzeni peronda onu bekliyordur.',
     'Bir fırına yürürler ve eski köprüye giden bir rota planlarlar.',
     'Deniz ziyaretten hoşlanır ama eve dönüşteki sakin yolculuğu da sever.'
+  ],
+  'before-school': [
+    'Pazartesi günü Ece alarmı çalınca uyanır.',
+    'Giyinir ve yatağını toplar.',
+    'Babası masaya kızarmış ekmek ve bir elma koyar.',
+    'Ece mataraya su doldurur ve okul çantasını kontrol eder.',
+    'Kardeşiyle otobüs durağına yürür.',
+    'Otobüs zamanında gelir ve güne sakin bir şekilde başlarlar.'
+  ],
+  'after-school-snack': [
+    'Okuldan sonra Arda acıkır.',
+    'Bir elmayı yıkar ve küçük parçalara böler.',
+    'Kız kardeşi bir bardak süt hazırlar.',
+    'Mutfak masasına otururlar ve günleri hakkında konuşurlar.',
+    'Arda ona keyifli bir fen dersinden bahseder.',
+    'Sonra kitaplarını kaldırır ve ödevine hazırlanır.'
+  ],
+  'busy-saturday': [
+    'Cumartesi sabahı Derya kısa bir ev işi listesi yazar.',
+    'Kardeşi çamaşırları ayırırken o bitkileri sular.',
+    'Büyükanneleri ve büyükbabaları gelmeden önce oturma odasını toplarlar.',
+    'Öğle yemeğinden sonra Derya ekmek almak için dükkâna yürür.',
+    'Kardeşi evde kalır ve sofrayı kurar.',
+    'Aile geldiğinde her şey hazırdır.'
+  ],
+  'cooking-soup': [
+    'Emir ve teyzesi akşam yemeği için sebze çorbası yapmaya karar verir.',
+    'Havuçları ve patatesleri yıkar, sonra dikkatlice doğrarlar.',
+    'Teyzesi sebzelerin neden yavaş pişirilmesi gerektiğini açıklar.',
+    'Emir tencereyi karıştırır ve zamanlayıcıyı kurar.',
+    'Beklerken ekmek ve küçük bir salata hazırlarlar.',
+    'Çorbanın kokusu harikadır ve yemeği birlikte paylaşırlar.'
+  ],
+  'lunch-break': [
+    'Öğle arasında Zeynep sessiz bir kafede arkadaşıyla buluşur.',
+    'İkisinin de haftası yoğundur, bu yüzden basit bir yemek seçerler.',
+    'Arkadaşı yeni projesindeki bir sorunu anlatır.',
+    'Zeynep onu dinler ve ne tür bir yardımın işe yarayacağını sorar.',
+    'Birlikte öğleden sonrası için kısa bir plan yaparlar.',
+    'Konuşma kısa sürer ama arkadaşı daha az endişeli hisseder.',
+    'İşten sonra yeniden haberleşmeye söz verirler.'
+  ],
+  'new-neighbor': [
+    'Üst kattaki daireye yeni bir aile taşınınca Kerem onları karşılamaya karar verir.',
+    'Kapılarını çalar ve kendini tanıtır.',
+    'Ebeveynler kutular taşıdığı için yardım etmeyi teklif eder.',
+    'Bir lambayı ve iki çantayı oturma odasına taşırlar.',
+    'Daha sonra aile onu çaya davet eder.',
+    'Yakındaki dükkânlar ve en iyi otobüs güzergâhı hakkında konuşurlar.',
+    'Akşamın sonunda bina daha samimi hissettirir.'
+  ],
+  'balanced-workday': [
+    'Selin çalışma gününe tüm mesajları aynı anda açmak yerine üç önceliği gözden geçirerek başlar.',
+    'Zor bir rapor için zaman ayırır ve gereksiz uyarıları kapatır.',
+    'Bir iş arkadaşı yardım isteyince sabahın ilerleyen saatlerinde kısa bir toplantı yapmayı kabul eder.',
+    'Öğle yemeğinde masasında yemek yerine dışarı çıkıp yürüyüş yapar.',
+    'Beklenmedik işler çıkmaya devam eder ama ana görevini gözden kaçırmadan programı ayarlar.',
+    'Bitirmeden önce kalan işleri not eder ve yarın için gerçekçi bir ilk adım seçer.',
+    'Bu rutin, günün kontrolü ele almasına izin vermeden düzenli çalışmasına yardımcı olur.'
+  ],
+  'moving-day': [
+    'Taşınma günü Deniz, eşyalar eski daireden çıkmadan önce her kutuya etiket yapıştırır.',
+    'Arkadaşları erken gelir ve ağır eşyaları birlikte taşımaya karar verirler.',
+    'Asansör küçüktür, bu yüzden köşeleri koruyup dikkatle birkaç sefer yaparlar.',
+    'Yeni evde Deniz suyun ve elektriğin çalıştığını kontrol eder.',
+    'Gerekli eşyaları açtıktan sonra herkes basit bir yemek için yere oturur.',
+    'Daire hâlâ dağınıktır ama şimdiden yeni bir başlangıç gibi hissettirir.'
+  ],
+  'community-garden': [
+    'Kalabalık bir mahallenin sakinleri kullanılmayan bir arsayı ortak bir bahçeye dönüştürdü.',
+    'Başta öneri iddialı görünüyordu çünkü toprak verimsizdi ve alanı kimin sürdüreceğini kimse bilmiyordu.',
+    'Fikirden vazgeçmek yerine gönüllüler toprağı test etti ve işi yönetilebilir görevlere böldü.',
+    'Bazıları otlar ekerken diğerleri geri kazanılmış tahtalardan yükseltilmiş tarhlar yaptı.',
+    'Proje taze ürünlere erişimi iyileştirdi ve komşulara buluşma nedeni verdi.',
+    'Daha da beklenmedik biçimde, anlaşmazlıkların yüz yüze konuşulabildiği ortak bir alan yarattı.',
+    'Bahçe şimdi küçük bir yerel çabanın zamanla bir topluluğu nasıl güçlendirebileceğini gösteriyor.'
   ]
 };
 
@@ -424,6 +577,9 @@ const translations = {
   waves:'el sallar', feel:'hissetmek', ready:'hazır', learns:'öğrenir', rose:'gül', voice:'ses', better:'daha iyi', trick:'hile', become:'olmak', friends:'arkadaşlar', stories:'hikâyeler', proud:'gururlu', cat:'kedi', safe:'güvenli', rainbows:'gökkuşakları', behind:'arkasında', front:'önünde', we:'biz', planting:'dikmek', as:'kadar / gibi', farms:'çiftlikler', sun:'güneş'
 };
 const levelOrder = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5 };
+const vocabularyEntries = Array.isArray(window.KEROLAN_VOCABULARY) ? window.KEROLAN_VOCABULARY : [];
+const vocabularyIndex = new Map(vocabularyEntries.map((entry) => [entry.word.toLocaleLowerCase('en-US'), entry]));
+const gameModeLabels = { easy: 'Kolay', medium: 'Orta', hard: 'Zor' };
 const storage = {
   read(key, fallback) { try { return JSON.parse(localStorage.getItem(`linguatales-${key}`)) ?? fallback; } catch { return fallback; } },
   write(key, value) { localStorage.setItem(`linguatales-${key}`, JSON.stringify(value)); }
@@ -437,11 +593,16 @@ let selectedLevel = '';
 let selectedFilter = 'all';
 let currentWord = null;
 let currentStory = null;
-let gameLevel = 'A1';
-let gameRound = gameRounds.A1;
+let gameLevel = 'easy';
+let gameRound = createGameRound(gameLevel);
 let gameStatus = [];
 let gameIndex = 0;
 let gameRecognition = null;
+let studyQueue = [];
+let studyIndex = 0;
+let studyKnown = 0;
+let studyAgain = 0;
+let studyRevealed = false;
 let dailyWordTimer = null;
 let activeDailyWord = null;
 
@@ -452,6 +613,11 @@ const toast = $('#toast');
 
 function cleanWord(raw) { return raw.replace(/[“”".,!?;:()[\]{}]/g, '').toLowerCase(); }
 function displayWord(raw) { return raw.replace(/[“”".,!?;:()[\]{}]/g, ''); }
+function createGameRound(mode) {
+  return (gameWordPacks[mode] || []).map((word) => vocabularyIndex.get(word)).filter((entry) => entry?.definition)
+    .sort(() => Math.random() - 0.5).slice(0, 10)
+    .map((entry) => ({ letter: entry.word.slice(0, 1).toLocaleUpperCase('en-US'), answer: entry.word.toLocaleLowerCase('en-US'), clue: entry.definition, clueTr: gameClueTranslations[entry.word], level: entry.level }));
+}
 function translationFor(raw) {
   const normalized = cleanWord(raw).replace(/[’]/g, "'");
   const possessive = normalized.match(/^(.+)'s$/);
@@ -461,10 +627,12 @@ function translationFor(raw) {
     return `${translations[possessive[1]] || possessive[1]} (aitlik eki)`;
   }
   const lookup = normalized;
+  const pdfEntry = vocabularyIndex.get(lookup) || vocabularyIndex.get(lookup.replace(/[’']/g, ''));
+  if (pdfEntry?.meaning) return pdfEntry.meaning;
   if (translations[lookup]) return translations[lookup];
   if (/^\d/.test(lookup)) return lookup;
   const withoutEnding = lookup.replace(/(s|es|ed|ing)$/i, '');
-  return translations[withoutEnding] || translations[lookup.replace(/[’']/g, '')] || 'Bu kelime için Türkçe anlam';
+  return vocabularyIndex.get(withoutEnding)?.meaning || translations[withoutEnding] || translations[lookup.replace(/[’']/g, '')] || 'Bu kelime için Türkçe anlam';
 }
 
 function renderStories() {
@@ -487,7 +655,7 @@ function renderStories() {
       </div>
       <div class="story-content">
         <div class="story-topline"><span class="level-pill pill-${story.level}">${story.level}</span><span class="category-mini">${story.categoryName}</span>${story.date ? `<span class="news-date">${story.date}</span>` : ''}</div>
-        <h3 class="story-title">${story.title}</h3><p class="story-desc">${story.deck}</p>
+        <h3 class="story-title"><button type="button" data-card-title="${story.id}" aria-label="${story.title} başlığının Türkçe karşılığını göster" aria-expanded="false">${story.title}<span>TR</span></button></h3><p class="story-title-translation hidden">${storyTitleTranslations[story.id] || ''}</p><p class="story-desc">${story.deck}</p>
         <div class="story-footer"><span class="story-length">${story.minutes} dk · ${story.words} kelime</span><button class="read-button" data-read="${story.id}">${completedStories.includes(story.id) ? 'Tekrar oku' : 'Hikâyeyi oku'} <span>→</span></button></div>
       </div>
     </article>`).join('');
@@ -536,12 +704,20 @@ function setWord(raw, button, sentenceElement = null) {
   $('#wordEnglish').textContent = english;
   $('#wordPronunciation').textContent = 'Dokunarak seslendir';
   $('#wordTurkish').textContent = turkish;
-  const isSaved = savedWords.some((word) => word.english.toLowerCase() === english.toLowerCase());
-  $('#saveWord').innerHTML = isSaved ? '<span>✓</span> Kelime kaydedildi' : '<span>＋</span> Kelimeyi kaydet';
   $('#inlineCaption').textContent = 'KELİME ANLAMI';
   $('#inlineEnglish').textContent = english;
   $('#inlineTurkish').textContent = turkish;
+  updateWordSaveButtons();
   placeInlineTranslation(sentenceElement);
+}
+
+function updateWordSaveButtons() {
+  if (!currentWord) return;
+  const isSaved = savedWords.some((word) => word.english.toLowerCase() === currentWord.english.toLowerCase());
+  const label = isSaved ? '<span>✓</span> Kelime alanında' : '<span>＋</span> Öğren';
+  $('#saveWord').innerHTML = label;
+  $('#inlineSaveWord').innerHTML = label;
+  $('#inlineSaveWord').classList.toggle('hidden', $('#inlineCaption').textContent !== 'KELİME ANLAMI');
 }
 
 function setSentence(sentenceElement) {
@@ -553,7 +729,18 @@ function setSentence(sentenceElement) {
   $('#inlineCaption').textContent = 'CÜMLE ANLAMI';
   $('#inlineEnglish').textContent = english;
   $('#inlineTurkish').textContent = turkish;
+  $('#inlineSaveWord').classList.add('hidden');
   placeInlineTranslation(sentenceElement);
+}
+
+function setStoryTitle() {
+  if (!currentStory) return;
+  $('#inlineCaption').textContent = 'BAŞLIK ÇEVİRİSİ';
+  $('#inlineEnglish').textContent = currentStory.title;
+  $('#inlineTurkish').textContent = storyTitleTranslations[currentStory.id] || 'Başlık çevirisi hazırlanıyor.';
+  $('#inlineSaveWord').classList.add('hidden');
+  $('#readerTitle').insertAdjacentElement('afterend', $('#inlineTranslation'));
+  $('#inlineTranslation').classList.remove('hidden');
 }
 
 function renderReader(story) {
@@ -619,7 +806,71 @@ function showToast(message) {
 function renderSavedWords() {
   $('#savedBadge').textContent = savedWords.length;
   const preview = savedWords.slice(-4).reverse();
-  $('#savedWordsList').innerHTML = preview.length ? preview.map((word) => `<div class="saved-word-row"><button data-saved-word="${word.english.replace(/"/g, '&quot;')}"><b>${word.english}</b><small>${word.turkish}</small></button><span>EN → TR</span></div>`).join('') : '<div class="saved-empty">Kaydettiğin kelimeler burada görünür.</div>';
+  $('#savedWordsList').innerHTML = preview.length ? preview.map((word) => `<div class="saved-word-row"><button data-saved-word="${word.english.replace(/"/g, '&quot;')}"><b>${word.english}</b><small>${word.turkish}</small></button><span>EN → TR</span></div>`).join('') : '<div class="saved-empty">Bir kelimeye dokunup “Öğren” seçerek buraya ekle.</div>';
+}
+
+function renderStudyCard() {
+  if (!studyQueue.length) return;
+  const item = studyQueue[studyIndex];
+  $('#studyProgress').textContent = `${studyIndex + 1} / ${studyQueue.length} kelime`;
+  $('#studyEnglish').textContent = item.english;
+  $('#studyTurkish').textContent = item.turkish;
+  $('#studyTurkish').classList.toggle('hidden', !studyRevealed);
+  $('#revealStudy').classList.toggle('hidden', studyRevealed);
+  $('#studyActions').classList.toggle('hidden', !studyRevealed);
+  $('#studyCard').classList.remove('hidden');
+  $('#studyFinish').classList.add('hidden');
+}
+
+function openStudyWords() {
+  if (!savedWords.length) {
+    showToast('Önce bir hikâyede kelimeye dokunup “Öğren” seç.');
+    return;
+  }
+  studyQueue = [...savedWords];
+  studyIndex = 0;
+  studyKnown = 0;
+  studyAgain = 0;
+  studyRevealed = false;
+  $('#studyBackdrop').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  renderStudyCard();
+}
+
+function advanceStudy(known) {
+  if (known) studyKnown += 1;
+  else studyAgain += 1;
+  studyIndex += 1;
+  studyRevealed = false;
+  if (studyIndex >= studyQueue.length) {
+    $('#studyCard').classList.add('hidden');
+    $('#studyActions').classList.add('hidden');
+    $('#studyFinishText').textContent = `${studyKnown} kelimeyi bildin, ${studyAgain} kelimeyi tekrar etmeyi seçtin. Kaydettiğin kelimeler defterinde kaldı.`;
+    $('#studyFinish').classList.remove('hidden');
+    $('#studyProgress').textContent = `${studyQueue.length} / ${studyQueue.length} kelime`;
+    return;
+  }
+  renderStudyCard();
+}
+
+function closeStudyWords() {
+  $('#studyBackdrop').classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+function toggleSavedWord() {
+  if (!currentWord) return;
+  const exists = savedWords.some((word) => word.english.toLowerCase() === currentWord.english.toLowerCase());
+  if (exists) {
+    savedWords = savedWords.filter((word) => word.english.toLowerCase() !== currentWord.english.toLowerCase());
+    showToast('Kelime çalışma alanından kaldırıldı.');
+  } else {
+    savedWords.push(currentWord);
+    showToast('Kelime çalışma alanına eklendi.');
+  }
+  storage.write('words', savedWords);
+  renderSavedWords();
+  updateWordSaveButtons();
 }
 
 function localDateKey(date = new Date()) {
@@ -774,7 +1025,7 @@ function closeGame() {
 }
 
 function resetGame() {
-  gameRound = gameRounds[gameLevel];
+  gameRound = createGameRound(gameLevel);
   gameStatus = gameRound.map(() => null);
   gameIndex = 0;
   $('#questionPanel').classList.remove('hidden');
@@ -782,18 +1033,18 @@ function resetGame() {
   $('#gameFeedback').textContent = '';
   $('#gameAnswer').value = '';
   $('#gameMic').classList.remove('listening');
-  $('#gameTitle').textContent = 'Hazır mısın?';
+  $('#gameTitle').textContent = `${gameModeLabels[gameLevel]} turu`;
   $('#micNote').textContent = 'Yazmak varsayılan. Mikrofonu istersen kullanabilirsin.';
   renderGame();
 }
 
 function renderGame() {
   const ring = $('#letterRing');
-  const center = '<div class="wheel-center"><span class="wheel-caption">DOĞRU</span><strong id="gameScore">0</strong><span class="wheel-total">/ 10</span><div class="wheel-progress"><span id="wheelProgress"></span></div></div>';
+  const center = `<div class="wheel-center"><span class="wheel-caption">DOĞRU</span><strong id="gameScore">0</strong><span class="wheel-total">/ ${gameRound.length}</span><div class="wheel-progress"><span id="wheelProgress"></span></div></div>`;
   ring.innerHTML = center;
   const radius = Math.max(110, ring.getBoundingClientRect().width * 0.41);
   const score = gameStatus.filter((status) => status === 'correct').length;
-  gameRound.forEach(([letter], index) => {
+  gameRound.forEach((roundItem, index) => {
     const angle = (Math.PI * 2 * index / gameRound.length) - Math.PI / 2;
     const button = document.createElement('button');
     button.type = 'button';
@@ -803,8 +1054,8 @@ function renderGame() {
     if (index === gameIndex && gameStatus[index] !== 'correct') button.classList.add('letter-current');
     button.style.left = `${ring.clientWidth / 2 + Math.cos(angle) * radius - 17}px`;
     button.style.top = `${ring.clientHeight / 2 + Math.sin(angle) * radius - 17}px`;
-    button.textContent = letter;
-    button.setAttribute('aria-label', `${letter}, ${gameStatus[index] === 'correct' ? 'doğru cevaplandı' : gameStatus[index] === 'skip' ? 'pas geçildi' : 'cevap bekliyor'}`);
+    button.textContent = roundItem.letter;
+    button.setAttribute('aria-label', `${roundItem.letter}, ${gameStatus[index] === 'correct' ? 'doğru cevaplandı' : gameStatus[index] === 'skip' ? 'pas geçildi' : 'cevap bekliyor'}`);
     button.addEventListener('click', () => {
       if (gameStatus[index] === 'correct') return;
       gameIndex = index;
@@ -817,14 +1068,14 @@ function renderGame() {
     ring.appendChild(button);
   });
   $('#gameScore').textContent = score;
-  $('#wheelProgress').style.width = `${score * 10}%`;
+  $('#wheelProgress').style.width = `${score / gameRound.length * 100}%`;
   const current = gameRound[gameIndex];
   if (!current) return;
-  $('#questionLevel').textContent = gameLevel;
+  $('#questionLevel').textContent = current.level;
   $('#questionNumber').textContent = `${gameIndex + 1} / ${gameRound.length}`;
-  $('#questionLetter').textContent = current[0];
-  $('#questionClue').textContent = current[2];
-  $('#clueTranslationText').textContent = gameClueTranslations[gameLevel][gameIndex];
+  $('#questionLetter').textContent = current.letter;
+  $('#questionClue').textContent = current.clue;
+  $('#clueTranslationText').textContent = current.clueTr;
   $('#clueTranslation').classList.add('hidden');
   $('#translateClue').innerHTML = 'İpucunu çevir <span>↳</span>';
   $('#translateClue').setAttribute('aria-expanded', 'false');
@@ -870,7 +1121,7 @@ function submitGameAnswer() {
     $('#gameAnswer').focus();
     return;
   }
-  const expected = gameRound[gameIndex][1];
+  const expected = gameRound[gameIndex].answer;
   if (typed !== expected) {
     $('#gameFeedback').textContent = 'Bir daha düşün veya pas geç. Cevap gizli kalıyor.';
     $('#gameFeedback').className = 'game-feedback is-wrong';
@@ -1013,10 +1264,24 @@ $('#filterTabs').addEventListener('click', (event) => {
 $('#searchInput').addEventListener('input', renderStories);
 $('#sortSelect').addEventListener('change', renderStories);
 storyGrid.addEventListener('click', (event) => {
+  const titleButton = event.target.closest('[data-card-title]');
+  if (titleButton) {
+    const translation = titleButton.closest('.story-content').querySelector('.story-title-translation');
+    const willShow = translation.classList.toggle('hidden') === false;
+    titleButton.setAttribute('aria-expanded', String(willShow));
+    return;
+  }
   const bookmark = event.target.closest('[data-bookmark]');
   const read = event.target.closest('[data-read]');
   if (bookmark) toggleStorySave(bookmark.dataset.bookmark);
   if (read) renderReader(stories.find((story) => story.id === read.dataset.read));
+});
+$('#readerTitle').addEventListener('click', setStoryTitle);
+$('#readerTitle').addEventListener('keydown', (event) => {
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    setStoryTitle();
+  }
 });
 $('#readerText').addEventListener('click', (event) => {
   const button = event.target.closest('[data-word]');
@@ -1049,20 +1314,15 @@ $('#savedWordsList').addEventListener('click', (event) => {
   const button = event.target.closest('[data-saved-word]');
   if (button) setWord(button.dataset.savedWord);
 });
-$('#saveWord').addEventListener('click', () => {
-  if (!currentWord) return;
-  const exists = savedWords.some((word) => word.english.toLowerCase() === currentWord.english.toLowerCase());
-  if (exists) {
-    savedWords = savedWords.filter((word) => word.english.toLowerCase() !== currentWord.english.toLowerCase());
-    showToast('Kelime defterinden kaldırıldı.');
-  } else {
-    savedWords.push(currentWord);
-    showToast('Kelime defterine eklendi.');
-  }
-  storage.write('words', savedWords);
-  renderSavedWords();
-  $('#saveWord').innerHTML = exists ? '<span>＋</span> Kelimeyi kaydet' : '<span>✓</span> Kelime kaydedildi';
-});
+$('#saveWord').addEventListener('click', toggleSavedWord);
+$('#inlineSaveWord').addEventListener('click', toggleSavedWord);
+$('#openStudyWords').addEventListener('click', openStudyWords);
+$('#closeStudy').addEventListener('click', closeStudyWords);
+$('#studyBackdrop').addEventListener('click', (event) => { if (event.target === $('#studyBackdrop')) closeStudyWords(); });
+$('#revealStudy').addEventListener('click', () => { studyRevealed = true; renderStudyCard(); });
+$('#studyAgain').addEventListener('click', () => advanceStudy(false));
+$('#studyKnown').addEventListener('click', () => advanceStudy(true));
+$('#restartStudy').addEventListener('click', openStudyWords);
 $('#clearWord').addEventListener('click', () => {
   currentWord = null;
   $('#wordPlaceholder').classList.remove('hidden');
@@ -1106,12 +1366,6 @@ $('#doneReading').addEventListener('click', () => {
   renderStories();
   showToast('Harika! Okuma ilerlemen kaydedildi.');
 });
-$('#viewSaved').addEventListener('click', () => {
-  selectedFilter = 'saved';
-  document.querySelectorAll('.filter-tab').forEach((tab) => tab.classList.toggle('active', tab.dataset.filter === 'saved'));
-  renderStories();
-  document.querySelector('.library-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
-});
 $('#savedToggle').addEventListener('click', () => {
   selectedFilter = 'saved';
   document.querySelectorAll('.filter-tab').forEach((tab) => tab.classList.toggle('active', tab.dataset.filter === 'saved'));
@@ -1141,3 +1395,4 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
     navigator.serviceWorker.register('./service-worker.js', { scope: './' }).catch(() => {});
   });
 }
+

@@ -1,8 +1,10 @@
-const CACHE_NAME = 'kerolan-shell-v2';
+const CACHE_NAME = 'kerolan-shell-v3';
 const APP_FILES = [
   './',
   './index.html',
   './styles.css',
+  './enhancements.css',
+  './vocabulary.js',
   './app.js',
   './manifest.webmanifest',
   './icons/icon.svg',
@@ -30,3 +32,4 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   event.respondWith(caches.match(request).then((cached) => cached || fetch(request)));
 });
+

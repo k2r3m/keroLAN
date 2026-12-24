@@ -11,6 +11,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>keroLAN — İngilizce hikâyelerle öğren</title>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="enhancements.css" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
   <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
@@ -36,6 +37,8 @@
         <button class="level-item" data-level="A1"><span class="level-bullet a1">A1</span><span>Başlangıç</span><span class="level-arrow">›</span></button>
         <button class="level-item" data-level="A2"><span class="level-bullet a2">A2</span><span>Temel</span><span class="level-arrow">›</span></button>
         <button class="level-item" data-level="B1"><span class="level-bullet b1">B1</span><span>Orta</span><span class="level-arrow">›</span></button>
+        <button class="level-item" data-level="B2"><span class="level-bullet b2">B2</span><span>Orta üstü</span><span class="level-arrow">›</span></button>
+        <button class="level-item" data-level="C1"><span class="level-bullet c1">C1</span><span>İleri</span><span class="level-arrow">›</span></button>
       </div>
       <div class="side-rule game-rule"></div>
       <div class="side-label">OYNA</div>
@@ -94,15 +97,15 @@
         <div class="word-result hidden" id="wordResult"><div class="word-english" id="wordEnglish"></div><div class="word-pronunciation" id="wordPronunciation"></div><div class="translation-label">TÜRKÇESİ</div><div class="word-turkish" id="wordTurkish"></div><div class="word-actions"><button id="saveWord" class="save-word"><span>＋</span> Kelimeyi kaydet</button><button class="speak-word" id="speakWord" aria-label="Kelimeyi seslendir">🔊</button></div></div>
       </div>
       <div class="rail-tip"><span class="tip-icon">✧</span><div><b>Minik bir ipucu</b><p>Önce cümleyi kendin anlamaya çalış. Sonra kelimeye dokunup kontrol et.</p></div></div>
-      <div class="saved-section"><div class="saved-heading"><h3>Kaydettiğin kelimeler</h3><button id="viewSaved">Tümü <span>→</span></button></div><div id="savedWordsList" class="saved-words-list"><div class="saved-empty">Kaydettiğin kelimeler burada görünür.</div></div></div>
+      <div class="saved-section"><div class="saved-heading"><h3>Kelime çalışma alanı</h3><button id="openStudyWords" class="open-study-words">Çalış <span>→</span></button></div><div id="savedWordsList" class="saved-words-list"><div class="saved-empty">Bir kelimeye dokunup “Öğren” seçerek buraya ekle.</div></div></div>
       <div class="quick-note"><span>✦</span><div><b>Bugünün notu</b><p>Az ama düzenli pratik, uzun molalardan daha etkilidir.</p></div></div>
     </aside>
   </div>
   <div class="reader-backdrop hidden" id="readerBackdrop" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
     <article class="reader-modal">
       <header class="reader-header"><button class="reader-back" id="readerBack" aria-label="Hikâye listesine dön">← <span>Kitaplığa dön</span></button><div class="reader-controls"><button class="reader-listen" id="listenStory">🔊 <span>Dinle</span></button><button class="reader-close" id="closeReader" aria-label="Kapat">×</button></div></header>
-      <div class="reader-body"><div class="reader-meta"><span class="reader-level" id="readerLevel">A1</span><span id="readerCategory">Günlük yaşam</span><span>·</span><span id="readerMinutes">3 dk</span></div><h2 id="readerTitle"></h2><p class="reader-deck" id="readerDeck"></p><div class="reader-howto"><span><b>Kelimeye dokun</b> · kelime anlamı</span><span><b>Cümleye dokun</b> · cümle çevirisi</span></div><div class="reader-divider"></div><div class="reader-text" id="readerText"></div>
-        <div class="inline-translation hidden" id="inlineTranslation"><div><span class="inline-caption" id="inlineCaption">KELİME ANLAMI</span><button class="inline-close" id="inlineClose" aria-label="Çeviriyi kapat">×</button></div><strong id="inlineEnglish"></strong><span id="inlineTurkish"></span></div>
+      <div class="reader-body"><div class="reader-meta"><span class="reader-level" id="readerLevel">A1</span><span id="readerCategory">Günlük yaşam</span><span>·</span><span id="readerMinutes">3 dk</span></div><h2 id="readerTitle" class="reader-title-translate" role="button" tabindex="0" aria-label="Hikâye başlığının Türkçe karşılığını göster"></h2><p class="reader-deck" id="readerDeck"></p><div class="reader-howto"><span><b>Başlığa dokun</b> · başlık çevirisi</span><span><b>Kelimeye dokun</b> · kelime anlamı</span><span><b>Cümleye dokun</b> · cümle çevirisi</span></div><div class="reader-divider"></div><div class="reader-text" id="readerText"></div>
+        <div class="inline-translation hidden" id="inlineTranslation"><div><span class="inline-caption" id="inlineCaption">KELİME ANLAMI</span><button class="inline-close" id="inlineClose" aria-label="Çeviriyi kapat">×</button></div><strong id="inlineEnglish"></strong><span id="inlineTurkish"></span><button id="inlineSaveWord" class="inline-save-word" type="button">＋ Öğren</button></div>
         <div class="full-translation-tools"><button class="full-translation-toggle" id="toggleFullTranslation" aria-expanded="false">Hikâyenin tamamını çevir <span>↓</span></button></div>
         <section class="full-translation hidden" id="fullTranslation" aria-live="polite"><div class="full-translation-heading"><span>HİKÂYENİN TÜRKÇE ÇEVİRİSİ</span><span>ANLAMA KONTROLÜ</span></div><div id="fullTranslationText"></div></section>
         <div class="reader-end"><span>Güzel okudun. Bir kelime daha öğrenmeye hazır mısın?</span><button class="done-reading" id="doneReading">Okumayı tamamla <span>→</span></button></div>
@@ -114,7 +117,7 @@
     <section class="game-modal">
       <header class="game-header"><a class="game-brand"><span class="game-brand-mark">◉</span> PASOPAROLA <span class="game-brand-note">· İngilizce kelime oyunu</span></a><button class="game-close" id="closeGame" aria-label="Oyunu kapat">×</button></header>
       <div class="game-body">
-        <div class="game-intro"><div><div class="game-eyebrow">KELİME ÇEMBERİ</div><h2 id="gameTitle">Hazır mısın?</h2><p>İpucunu oku, İngilizce cevabı yaz. Takıldığında pas geçebilirsin.</p></div><div class="game-level-picker" id="gameLevels"><button class="game-level active" data-game-level="A1">A1 <small>Kolay</small></button><button class="game-level" data-game-level="A2">A2 <small>Temel</small></button><button class="game-level" data-game-level="B1">B1 <small>Orta</small></button></div></div>
+        <div class="game-intro"><div><div class="game-eyebrow">KELİME ÇEMBERİ</div><h2 id="gameTitle">Kolay turu</h2><p>Her turda farklı kelimelerden 10 soru gelir. İpucunu oku, İngilizce cevabı yaz.</p></div><div class="game-level-picker" id="gameLevels"><button class="game-level active" data-game-level="easy">Kolay <small>A1 + A2</small></button><button class="game-level" data-game-level="medium">Orta <small>A2 + B1</small></button><button class="game-level" data-game-level="hard">Zor <small>B1 + B2 + C1</small></button></div></div>
         <div class="game-layout"><div class="wheel-wrap"><div class="letter-ring" id="letterRing"><div class="wheel-center"><span class="wheel-caption">DOĞRU</span><strong id="gameScore">0</strong><span class="wheel-total">/ 10</span><div class="wheel-progress"><span id="wheelProgress"></span></div></div></div><div class="wheel-legend"><span><i class="legend-current"></i>Sıradaki</span><span><i class="legend-correct"></i>Bildin</span><span><i class="legend-skip"></i>Pas geçtin</span></div></div>
           <div class="question-panel" id="questionPanel"><div class="question-topline"><span class="question-level" id="questionLevel">A1</span><span class="question-number" id="questionNumber">1 / 10</span></div><div class="question-letter" id="questionLetter">A</div><div class="question-clue-label">İPUCU</div><div class="question-clue-wrap"><p class="question-clue" id="questionClue" tabindex="0" aria-label="İpucunun Türkçe çevirisini göster"></p><button class="clue-translate" id="translateClue" type="button">İpucunu çevir <span>↳</span></button></div><div class="clue-translation hidden" id="clueTranslation" aria-live="polite"><span>İPUCUNUN TÜRKÇESİ</span><p id="clueTranslationText"></p></div><div class="answer-label">CEVABIN</div><div class="answer-row"><input id="gameAnswer" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="İngilizce kelimeyi yaz..." aria-label="İngilizce cevabını yaz" /><button id="gameMic" class="game-mic" type="button" aria-label="Mikrofonu aç" title="İstersen cevabını sesli söyle">🎙</button></div><div class="game-feedback" id="gameFeedback" aria-live="polite"></div><div class="game-actions"><button id="submitAnswer" class="submit-answer">Cevapla <span>↵</span></button><button id="skipAnswer" class="skip-answer">Pas geç <span>→</span></button></div><p class="mic-note" id="micNote">Yazmak varsayılan. Mikrofonu istersen kullanabilirsin.</p></div>
         </div>
@@ -122,7 +125,18 @@
       </div>
     </section>
   </div>
+  <div class="study-backdrop hidden" id="studyBackdrop" role="dialog" aria-modal="true" aria-labelledby="studyHeading">
+    <section class="study-modal">
+      <header class="study-header"><div><span>KELİME DEFTERİ</span><h2 id="studyHeading">Kelime çalışması</h2></div><button id="closeStudy" aria-label="Çalışmayı kapat">×</button></header>
+      <div class="study-progress" id="studyProgress"></div>
+      <div class="study-card" id="studyCard"><span>İNGİLİZCE KELİME</span><h3 id="studyEnglish"></h3><button id="revealStudy">Türkçe anlamını göster <span>↓</span></button><p class="hidden" id="studyTurkish"></p></div>
+      <div class="study-actions hidden" id="studyActions"><button id="studyAgain" class="study-again">Tekrar edeceğim</button><button id="studyKnown" class="study-known">Biliyorum</button></div>
+      <div class="study-finish hidden" id="studyFinish"><span>✦</span><h3>Tur tamamlandı</h3><p id="studyFinishText"></p><button id="restartStudy">Yeniden çalış</button></div>
+    </section>
+  </div>
   <div class="toast" id="toast" role="status"></div>
+  <script src="vocabulary.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
+

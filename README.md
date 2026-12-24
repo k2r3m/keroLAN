@@ -14,7 +14,7 @@ The daily word appears at 12.00 local time while the app is open and is added to
 ## GitHub Pages setup
 
 1. Create a **public** GitHub repository named `kerolan`.
-2. Upload all files and folders inside this `outputs` folder to the repository's top level, including `manifest.webmanifest`, `service-worker.js`, and `icons`.
+2. Upload all files and folders inside this `outputs` folder to the repository's top level, including `manifest.webmanifest`, `service-worker.js`, `vocabulary.js`, `enhancements.css`, and `icons`.
 3. In **Settings → Pages**, choose **Deploy from a branch**, then select `main` and `/ (root)`.
 4. GitHub Pages will show the public site address after deployment, usually `https://YOUR-USERNAME.github.io/kerolan/`.
 
@@ -24,9 +24,12 @@ Keep repository write access limited to your own account. Visitors can use the s
 
 ## Content and attribution
 
-- The learning stories, examples, game clues, translations, and interface are original text prepared for keroLAN. The familiar lion-and-mouse fable is an original short retelling of a traditional public-domain story.
+- The learning stories, examples, game clues, and interface are original text prepared for keroLAN. The familiar lion-and-mouse fable is an original short retelling of a traditional public-domain story.
+- A1-B2 vocabulary entries were extracted from PDFs supplied by the project owner. C1 entries come from the MIT-licensed [Vocabulary Flashcard Dataset](https://github.com/dnizfor/vocabulary-flashcard-dataset). See `THIRD_PARTY_NOTICES.md` for the license notice.
+- The source dataset says some definitions and translations were generated with AI and may contain mistakes or ambiguous meanings.
 - News items are short summaries written in new wording and link to their reporting sources in the app.
 - The site uses system fonts, CSS artwork, and Unicode symbols. It contains no third-party images, music, video, or copied recordings.
 - The public repository makes its source files visible. It does not include a license granting permission to reuse them.
 
 Saved words, bookmarks, and progress are stored in each visitor's own browser and are not shared between visitors.
+
