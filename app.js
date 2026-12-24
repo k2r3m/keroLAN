@@ -296,6 +296,29 @@ const gameClueTranslations = {
   outcome: 'Bir eylem veya sürecin sonunda ortaya çıkan sonuç.'
 };
 
+const levelTestQuestions = [
+  { level:'A1', area:'DİL BİLGİSİ', prompt:'She ___ breakfast at seven every morning.', options:['eats','ate','eating','eat'], answer:0, explanation:'She/he/it ile geniş zamanda fiile genellikle -s eklenir: eats.' },
+  { level:'A1', area:'KELİME', prompt:'The book is ___ the table.', options:['on','to','from','with'], answer:0, explanation:'On, bir şeyin yüzeyinde olduğunu anlatır: masanın üzerinde.' },
+  { level:'A1', area:'OKUMA', prompt:'Mina has two sisters. She visits them on Sundays. Who does Mina visit?', options:['Her sisters','Her teacher','Her friends','Her parents'], answer:0, explanation:'“Them” burada Mina’nın iki kız kardeşini anlatıyor.' },
+  { level:'A1', area:'KELİME', prompt:'What does “quiet” mean?', options:['Sessiz','Aç','Pahalı','Hızlı'], answer:0, explanation:'Quiet, gürültünün az olduğu veya sessiz anlamına gelir.' },
+  { level:'A2', area:'DİL BİLGİSİ', prompt:'Last weekend, we ___ the old town.', options:['visited','visit','visiting','visits'], answer:0, explanation:'Last weekend geçmiş zamanı gösterir; visit fiilinin geçmiş hâli visited olur.' },
+  { level:'A2', area:'DİL BİLGİSİ', prompt:'There aren’t ___ apples left.', options:['any','much','a','every'], answer:0, explanation:'Olumsuz cümlelerde sayılabilen çoğul isimlerle “any” kullanılır.' },
+  { level:'A2', area:'KELİME', prompt:'If you borrow a book, what do you usually do?', options:['Use it and return it later','Buy it for someone','Write a new book','Throw it away'], answer:0, explanation:'Borrow, bir şeyi kullanmak üzere ödünç alıp sonra geri vermektir.' },
+  { level:'A2', area:'OKUMA', prompt:'Leo usually rides his bike to school, but today it is raining, so his father drives him. How did Leo go today?', options:['By car','By bike','On foot','By train'], answer:0, explanation:'Babası Leo’yu arabayla götürüyor; “drives him” bunu anlatır.' },
+  { level:'B1', area:'DİL BİLGİSİ', prompt:'If I finish my homework early, I ___ my friend.', options:['will call','would called','called','have call'], answer:0, explanation:'Gerçekleşmesi mümkün bir gelecek koşulunda if bölümünden sonra geniş zaman, sonuç bölümünde “will” kullanılır.' },
+  { level:'B1', area:'DİL BİLGİSİ', prompt:'These photos ___ during our trip.', options:['were taken','took','are taking','have took'], answer:0, explanation:'Fotoğraflar çekilen şey olduğu için edilgen yapı gerekir: were taken.' },
+  { level:'B1', area:'KELİME', prompt:'“Although the café was busy, we found a table.” What does “although” show?', options:['A contrast','A reason','A time','A result'], answer:0, explanation:'Although, iki düşünce arasında karşıtlık kurar; Türkçede “-e rağmen” anlamı verir.' },
+  { level:'B1', area:'OKUMA', prompt:'The library closes at 6 on weekdays. On Thursday, Anna arrived at 6:10 and found the doors locked. Why could she not enter?', options:['She arrived after closing time','The library opened late','She forgot her library card','It was a weekend'], answer:0, explanation:'Anna kütüphane kapandıktan on dakika sonra gelmiş.' },
+  { level:'B2', area:'DİL BİLGİSİ', prompt:'If they ___ the map, they wouldn’t have gotten lost.', options:['had checked','check','would check','have checked'], answer:0, explanation:'Geçmişte gerçekleşmemiş bir koşul anlatılıyor; if bölümünde “had + past participle” kullanılır.' },
+  { level:'B2', area:'DİL BİLGİSİ', prompt:'The report, ___ was published Monday, describes the changes.', options:['which','who','where','whose'], answer:0, explanation:'Report bir nesne olduğu için onu açıklayan ilgi zamiri “which” olur.' },
+  { level:'B2', area:'KELİME', prompt:'A flexible schedule is one that is…', options:['easy to change','always expensive','difficult to understand','the same every day'], answer:0, explanation:'Flexible, ihtiyaca göre değiştirilebilen veya uyarlanabilen demektir.' },
+  { level:'B2', area:'OKUMA', prompt:'Several trains were canceled, so Mara’s team moved its meeting online. They still began at 10, and all six members joined. What can you infer?', options:['The online meeting helped them meet despite travel problems','The meeting was canceled','Only Mara attended','The team changed the meeting to the next day'], answer:0, explanation:'Çevrim içi toplantı, tren iptallerine rağmen ekibin buluşmasını sağlamış.' },
+  { level:'C1', area:'DİL BİLGİSİ', prompt:'The plan was approved, ___ several concerns raised during the review.', options:['despite','whereas','unless','because of'], answer:0, explanation:'Despite, isimden önce gelerek “-e rağmen” anlamında karşıtlık kurar.' },
+  { level:'C1', area:'DİL BİLGİSİ', prompt:'Had the data been collected earlier, the team ___ the trend before the launch.', options:['might have spotted','will spot','spots','had spot'], answer:0, explanation:'Devrik koşul yapısı “Had …” ile başlıyor; olası geçmiş sonuç için “might have + past participle” kullanılır.' },
+  { level:'C1', area:'KELİME', prompt:'The editor asked for a more ___ explanation because the argument was hard to follow.', options:['coherent','accidental','reluctant','scarce'], answer:0, explanation:'Coherent, fikirleri açık ve mantıklı biçimde birbirine bağlanan demektir.' },
+  { level:'C1', area:'OKUMA', prompt:'The article does not reject remote work. It says the benefits depend on the task and on how teams communicate. What is the main point?', options:['Remote work is always better','Its value varies with the work and communication','Teams should stop communicating','Every task must be done at home'], answer:1, explanation:'Metin uzaktan çalışmayı bütünüyle savunmuyor; yararının işe ve iletişime göre değiştiğini söylüyor.' }
+];
+
 const sentenceTranslations = {
   'morning-walk': [
     'Mia cumartesi günü erken uyanır.',
@@ -610,6 +633,8 @@ let studyIndex = 0;
 let studyKnown = 0;
 let studyAgain = 0;
 let studyRevealed = false;
+let levelTestIndex = 0;
+let levelTestAnswers = [];
 let dailyWordTimer = null;
 let activeDailyWord = null;
 
@@ -996,8 +1021,29 @@ function addDailyNotification(word) {
   sendBrowserDailyNotification(word);
 }
 
+function renderPreviousDailyWord(now = new Date()) {
+  const panel = $('#previousDailyWordCard');
+  if (now.getHours() >= 12) {
+    panel.classList.add('hidden');
+    return;
+  }
+  const previousDate = new Date(now);
+  previousDate.setDate(previousDate.getDate() - 1);
+  const word = getDailyWord(previousDate);
+  panel.classList.remove('hidden');
+  $('#previousDailyWordDate').textContent = previousDate.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' }).toLocaleUpperCase('tr-TR');
+  $('#previousDailyWordName').textContent = word.word;
+  $('#previousDailyWordLevel').textContent = word.level;
+  $('#previousDailyWordLevel').className = `level-pill pill-${word.level}`;
+  $('#previousDailyWordType').textContent = word.type;
+  $('#previousDailyWordMeaning').textContent = word.meaning;
+  $('#previousDailyWordExample').textContent = word.example;
+  $('#previousDailyWordExampleTr').textContent = word.exampleTr;
+}
+
 function renderDailyWord() {
   const now = new Date();
+  renderPreviousDailyWord(now);
   $('#dailyWordDate').textContent = now.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' }).toLocaleUpperCase('tr-TR');
   if (now.getHours() < 12) {
     activeDailyWord = null;
@@ -1019,6 +1065,96 @@ function renderDailyWord() {
   $('#dailyWordExample').textContent = activeDailyWord.example;
   $('#dailyWordExampleTr').textContent = activeDailyWord.exampleTr;
   addDailyNotification(activeDailyWord);
+}
+
+const levelTestDescriptions = {
+  A1: 'Basit günlük ifadeler, sık kullanılan kelimeler ve kısa cümlelerle ilerlemek sana uygun görünüyor.',
+  A2: 'Tanıdık konularda temel ifadeleri anlayabiliyor ve kısa, gündelik cümlelerle ilerleyebiliyorsun.',
+  B1: 'Tanıdık konulardaki ana fikirleri ve bağlantılı metinleri çoğunlukla anlayabiliyorsun.',
+  B2: 'Daha karmaşık metinlerdeki ana fikirleri, ayrıntıları ve bazı çıkarımları takip edebiliyorsun.',
+  C1: 'İleri düzey kelime ve yapılarda, nüanslı metinlerdeki anlam ilişkilerini iyi takip ediyorsun.'
+};
+
+function openLevelTest() {
+  $('#levelTestBackdrop').classList.remove('hidden');
+  $('#levelTestIntro').classList.remove('hidden');
+  $('#levelTestQuestionPanel').classList.add('hidden');
+  $('#levelTestResult').classList.add('hidden');
+  const last = storage.read('level-test', null);
+  if (last) {
+    $('#levelTestLastResult').textContent = `Son ölçüm: ${last.level} · ${last.score}/20`;
+    $('#levelTestLastResult').classList.remove('hidden');
+  }
+  document.body.style.overflow = 'hidden';
+  $('#startLevelTest').focus();
+}
+
+function startLevelTest() {
+  levelTestIndex = 0;
+  levelTestAnswers = [];
+  $('#levelTestIntro').classList.add('hidden');
+  $('#levelTestResult').classList.add('hidden');
+  $('#levelTestQuestionPanel').classList.remove('hidden');
+  renderLevelTestQuestion();
+}
+
+function renderLevelTestQuestion() {
+  const question = levelTestQuestions[levelTestIndex];
+  $('#levelTestProgressText').textContent = `${levelTestIndex + 1} / ${levelTestQuestions.length}`;
+  $('#levelTestProgressLevel').textContent = question.level;
+  $('#levelTestProgressLevel').className = `level-pill pill-${question.level} level-test-progress-level`;
+  $('#levelTestProgressFill').style.width = `${(levelTestIndex + 1) / levelTestQuestions.length * 100}%`;
+  $('#levelTestQuestionArea').textContent = question.area;
+  $('#levelTestPrompt').textContent = question.prompt;
+  $('#levelTestOptions').innerHTML = question.options.map((option, index) => `<button type="button" class="level-test-option" data-level-test-option="${index}"><span>${String.fromCharCode(65 + index)}</span>${option}</button>`).join('');
+  $('#levelTestFeedback').classList.add('hidden');
+  $('#levelTestNext').classList.add('hidden');
+  $('#levelTestNext').textContent = levelTestIndex === levelTestQuestions.length - 1 ? 'Sonucu gör' : 'Sonraki soru →';
+}
+
+function chooseLevelTestAnswer(selectedIndex) {
+  if (levelTestAnswers[levelTestIndex] !== undefined) return;
+  const question = levelTestQuestions[levelTestIndex];
+  const correct = selectedIndex === question.answer;
+  levelTestAnswers[levelTestIndex] = correct;
+  document.querySelectorAll('[data-level-test-option]').forEach((button) => {
+    const index = Number(button.dataset.levelTestOption);
+    button.disabled = true;
+    button.classList.toggle('is-correct', index === question.answer);
+    button.classList.toggle('is-wrong', index === selectedIndex && !correct);
+  });
+  $('#levelTestFeedback').textContent = `${correct ? 'Doğru.' : 'Doğru cevap: ' + question.options[question.answer] + '.'} ${question.explanation}`;
+  $('#levelTestFeedback').classList.remove('hidden');
+  $('#levelTestNext').classList.remove('hidden');
+}
+
+function finishLevelTest() {
+  const levels = ['A1', 'A2', 'B1', 'B2', 'C1'];
+  const scores = Object.fromEntries(levels.map((level) => [level, 0]));
+  levelTestQuestions.forEach((question, index) => { if (levelTestAnswers[index]) scores[question.level] += 1; });
+  let passedIndex = -1;
+  for (let index = 0; index < levels.length; index += 1) {
+    if (scores[levels[index]] < 3) break;
+    passedIndex = index;
+  }
+  const level = levels[Math.max(0, passedIndex)];
+  const score = levelTestAnswers.filter(Boolean).length;
+  const resultTitle = passedIndex < 0 ? 'A1 başlangıç' : `${level} seviyesi`;
+  const summary = passedIndex < 0 ? 'Temel kelimeler ve kısa günlük cümlelerden başlaman iyi olur. Biraz pratikten sonra testi yeniden çözebilirsin.' : levelTestDescriptions[level];
+  storage.write('level-test', { level, score, date: localDateKey() });
+  $('#levelTestQuestionPanel').classList.add('hidden');
+  $('#levelTestResult').classList.remove('hidden');
+  $('#levelTestResultLevel').textContent = level;
+  $('#levelTestResultTitle').textContent = resultTitle;
+  $('#levelTestResultSummary').textContent = `${summary} Toplam doğru: ${score}/20.`;
+  $('#levelTestBreakdown').innerHTML = levels.map((item) => `<div><span class="level-test-breakdown-level pill-${item}">${item}</span><span>${scores[item]} / 4 doğru</span></div>`).join('');
+  $('#levelTestLastResult').textContent = `Son ölçüm: ${level} · ${score}/20`;
+  $('#levelTestLastResult').classList.remove('hidden');
+}
+
+function closeLevelTest() {
+  $('#levelTestBackdrop').classList.add('hidden');
+  document.body.style.overflow = '';
 }
 
 function scheduleDailyWord() {
@@ -1401,6 +1537,21 @@ $('#studyNext').addEventListener('click', () => moveStudyCard(1));
 $('#studyAgain').addEventListener('click', () => advanceStudy(false));
 $('#studyKnown').addEventListener('click', () => advanceStudy(true));
 $('#restartStudy').addEventListener('click', openStudyWords);
+$('#openLevelTest').addEventListener('click', openLevelTest);
+$('#closeLevelTest').addEventListener('click', closeLevelTest);
+$('#levelTestBackdrop').addEventListener('click', (event) => { if (event.target === $('#levelTestBackdrop')) closeLevelTest(); });
+$('#startLevelTest').addEventListener('click', startLevelTest);
+$('#levelTestOptions').addEventListener('click', (event) => {
+  const option = event.target.closest('[data-level-test-option]');
+  if (option) chooseLevelTestAnswer(Number(option.dataset.levelTestOption));
+});
+$('#levelTestNext').addEventListener('click', () => {
+  if (levelTestIndex >= levelTestQuestions.length - 1) { finishLevelTest(); return; }
+  levelTestIndex += 1;
+  renderLevelTestQuestion();
+});
+$('#restartLevelTest').addEventListener('click', startLevelTest);
+$('#finishLevelTest').addEventListener('click', closeLevelTest);
 $('#clearWord').addEventListener('click', () => {
   currentWord = null;
   $('#wordPlaceholder').classList.remove('hidden');
@@ -1426,6 +1577,7 @@ document.addEventListener('keydown', (event) => {
   if (event.key !== 'Escape') return;
   if (!readerBackdrop.classList.contains('hidden')) closeReader();
   if (!$('#gameBackdrop').classList.contains('hidden')) closeGame();
+  if (!$('#levelTestBackdrop').classList.contains('hidden')) closeLevelTest();
   $('#notificationPopover').classList.add('hidden');
 });
 $('#doneReading').addEventListener('click', () => {
