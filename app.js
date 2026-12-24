@@ -240,7 +240,7 @@ const storyTitleTranslations = {
 const gameWordPacks = {
   easy: ['apple', 'bank', 'cake', 'dance', 'egg', 'father', 'game', 'homework', 'idea', 'juice', 'kitchen', 'learn', 'market', 'night', 'office'],
   medium: ['ability', 'behaviour', 'cause', 'decision', 'effect', 'field', 'gallery', 'habit', 'increase', 'journalist', 'knee', 'laptop', 'manage', 'network', 'opportunity'],
-  hard: ['acknowledge', 'balance', 'coherent', 'deliberate', 'emerge', 'fluctuate', 'generation', 'hypothesis', 'inevitable', 'justify', 'keyboard', 'laboratory', 'maintain', 'negotiate', 'outcome']
+  hard: ['acknowledge', 'balance', 'circumstance', 'database', 'emerge', 'feedback', 'generation', 'hypothesis', 'imagination', 'justify', 'keyboard', 'laboratory', 'maintain', 'negotiate', 'outcome']
 };
 
 const gameClueTranslations = {
@@ -276,12 +276,16 @@ const gameClueTranslations = {
   opportunity: 'Bir şeyi yapmak için uygun veya elverişli durum.',
   acknowledge: 'Bir şeyin doğru olduğunu kabul etmek veya birini tanımak.',
   balance: 'Farklı şeylerin dengeli veya uyumlu durumda olması.',
+  circumstance: 'Bir olayın gerçekleştiği koşul veya durum.',
   coherent: 'Fikirleri birbiriyle uyumlu, açık ve mantıklı olan.',
+  database: 'Bilgilerin bilgisayarda düzenli biçimde saklandığı dijital koleksiyon.',
   deliberate: 'Kasıtlı olarak veya dikkatlice düşünerek yapılan.',
   emerge: 'Gizli ya da belirsiz durumdan görünür hâle gelmek.',
+  feedback: 'Bir çalışma veya davranış hakkında verilen yorum ya da değerlendirme.',
   fluctuate: 'Zaman içinde yükselip alçalmak veya değişkenlik göstermek.',
   generation: 'Yaklaşık aynı zamanda doğmuş ve yaşayan insanlar grubu.',
   hypothesis: 'Araştırma yoluyla sınanabilecek açıklama veya varsayım.',
+  imagination: 'Zihinde yeni fikirler, görüntüler veya durumlar kurma yeteneği.',
   inevitable: 'Kaçınılması mümkün olmayan.',
   justify: 'Bir karar veya davranış için geçerli nedenler sunmak.',
   knowledge: 'Öğrenme veya deneyim yoluyla edinilmiş bilgi.',
