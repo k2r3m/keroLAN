@@ -129,7 +129,19 @@
     <section class="study-modal">
       <header class="study-header"><div><span>KELİME DEFTERİ</span><h2 id="studyHeading">Kelime çalışması</h2></div><button id="closeStudy" aria-label="Çalışmayı kapat">×</button></header>
       <div class="study-progress" id="studyProgress"></div>
-      <div class="study-card" id="studyCard"><span>İNGİLİZCE KELİME</span><h3 id="studyEnglish"></h3><button id="revealStudy">Türkçe anlamını göster <span>↓</span></button><p class="hidden" id="studyTurkish"></p></div>
+      <button class="study-card" id="studyCard" type="button" aria-expanded="false">
+        <span class="study-card-inner">
+          <span class="study-card-face study-card-front">
+            <span class="study-card-art" aria-hidden="true"><span class="study-art-orbit"></span><span class="study-art-emoji" id="studyIllustration">📚</span><span class="study-art-label" id="studyArtLabel">KELİME KEŞFİ</span></span>
+            <span class="study-card-content"><span>İNGİLİZCE KELİME</span><strong id="studyEnglish"></strong><small>Kartı çevir · Türkçesini gör</small></span>
+          </span>
+          <span class="study-card-face study-card-back">
+            <span class="study-card-art study-card-art-back" aria-hidden="true"><span class="study-art-orbit"></span><span class="study-art-emoji" id="studyIllustrationBack">📚</span><span class="study-art-label" id="studyArtLabelBack">KELİME KEŞFİ</span></span>
+            <span class="study-card-content"><span>TÜRKÇE ANLAMI</span><strong id="studyTurkish"></strong><small id="studyAnswerWord"></small></span>
+          </span>
+        </span>
+      </button>
+      <div class="study-card-nav"><button id="studyPrev" type="button">← Önceki</button><span id="studyCardNumber">1 / 1</span><button id="studyNext" type="button">Sonraki →</button></div>
       <div class="study-actions hidden" id="studyActions"><button id="studyAgain" class="study-again">Tekrar edeceğim</button><button id="studyKnown" class="study-known">Biliyorum</button></div>
       <div class="study-finish hidden" id="studyFinish"><span>✦</span><h3>Tur tamamlandı</h3><p id="studyFinishText"></p><button id="restartStudy">Yeniden çalış</button></div>
     </section>

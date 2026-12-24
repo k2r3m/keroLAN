@@ -809,16 +809,56 @@ function renderSavedWords() {
   $('#savedWordsList').innerHTML = preview.length ? preview.map((word) => `<div class="saved-word-row"><button data-saved-word="${word.english.replace(/"/g, '&quot;')}"><b>${word.english}</b><small>${word.turkish}</small></button><span>EN → TR</span></div>`).join('') : '<div class="saved-empty">Bir kelimeye dokunup “Öğren” seçerek buraya ekle.</div>';
 }
 
+function studyVisualFor(item) {
+  const word = `${item.english} ${item.turkish}`.toLocaleLowerCase('tr');
+  const visuals = [
+    { keys: ['apple', 'elma', 'fruit', 'meyve'], emoji: '🍎', theme: 'rose', label: 'MEYVE BAHÇESİ' },
+    { keys: ['book', 'kitap', 'read', 'okumak'], emoji: '📚', theme: 'blue', label: 'OKUMA KÖŞESİ' },
+    { keys: ['dog', 'puppy', 'köpek', 'cat', 'kedi', 'animal', 'hayvan'], emoji: '🐾', theme: 'peach', label: 'HAYVANLAR' },
+    { keys: ['bird', 'kuş', 'bee', 'arı'], emoji: '🐦', theme: 'sky', label: 'DOĞA' },
+    { keys: ['tree', 'ağaç', 'flower', 'çiçek', 'garden', 'bahçe', 'leaf', 'yaprak'], emoji: '🌿', theme: 'leaf', label: 'YEŞİL DÜNYA' },
+    { keys: ['sun', 'güneş', 'star', 'yıldız', 'sky', 'gökyüzü'], emoji: '☀️', theme: 'sun', label: 'GÖKYÜZÜ' },
+    { keys: ['rain', 'yağmur', 'water', 'su', 'river', 'nehir', 'ocean', 'deniz'], emoji: '🌊', theme: 'water', label: 'SU VE IŞIK' },
+    { keys: ['home', 'house', 'ev', 'room', 'oda', 'family', 'aile'], emoji: '🏡', theme: 'peach', label: 'EV VE AİLE' },
+    { keys: ['school', 'okul', 'teacher', 'öğretmen', 'student', 'öğrenci'], emoji: '✏️', theme: 'blue', label: 'ÖĞRENME' },
+    { keys: ['food', 'yemek', 'bread', 'ekmek', 'cook', 'pişir', 'coffee', 'kahve', 'tea', 'çay'], emoji: '☕', theme: 'peach', label: 'MUTFAK' },
+    { keys: ['market', 'pazar', 'shop', 'mağaza', 'buy', 'satın'], emoji: '🧺', theme: 'rose', label: 'PAZAR YERİ' },
+    { keys: ['car', 'araba', 'bus', 'otobüs', 'train', 'tren', 'travel', 'seyahat'], emoji: '🚲', theme: 'blue', label: 'YOLCULUK' },
+    { keys: ['music', 'müzik', 'song', 'şarkı', 'dance', 'dans'], emoji: '🎵', theme: 'lilac', label: 'RİTİM' },
+    { keys: ['happy', 'mutlu', 'smile', 'gülümse', 'love', 'sevgi', 'kind', 'nazik'], emoji: '💛', theme: 'sun', label: 'GÜZEL DUYGULAR' },
+    { keys: ['work', 'iş', 'office', 'ofis', 'computer', 'bilgisayar', 'phone', 'telefon'], emoji: '💻', theme: 'lilac', label: 'GÜNLÜK YAŞAM' },
+    { keys: ['mountain', 'dağ', 'forest', 'orman', 'nature', 'doğa'], emoji: '⛰️', theme: 'leaf', label: 'DOĞA YOLU' }
+  ];
+  const match = visuals.find((visual) => visual.keys.some((key) => word.includes(key)));
+  if (match) return match;
+  const type = (item.type || '').toLocaleLowerCase('en-US');
+  if (type.includes('verb')) return { emoji: '⚡', theme: 'sun', label: 'EYLEM KELİMESİ' };
+  if (type.includes('adjective')) return { emoji: '✨', theme: 'lilac', label: 'TANIMLAYICI KELİME' };
+  return { emoji: '🔎', theme: 'blue', label: 'KELİME KEŞFİ' };
+}
+
 function renderStudyCard() {
   if (!studyQueue.length) return;
   const item = studyQueue[studyIndex];
+  const visual = studyVisualFor(item);
+  const card = $('#studyCard');
   $('#studyProgress').textContent = `${studyIndex + 1} / ${studyQueue.length} kelime`;
+  $('#studyCardNumber').textContent = `${studyIndex + 1} / ${studyQueue.length}`;
   $('#studyEnglish').textContent = item.english;
   $('#studyTurkish').textContent = item.turkish;
-  $('#studyTurkish').classList.toggle('hidden', !studyRevealed);
-  $('#revealStudy').classList.toggle('hidden', studyRevealed);
+  $('#studyAnswerWord').textContent = item.english;
+  $('#studyIllustration').textContent = visual.emoji;
+  $('#studyIllustrationBack').textContent = visual.emoji;
+  $('#studyArtLabel').textContent = visual.label;
+  $('#studyArtLabelBack').textContent = visual.label;
+  card.dataset.theme = visual.theme;
+  card.classList.toggle('is-flipped', studyRevealed);
+  card.setAttribute('aria-expanded', String(studyRevealed));
+  card.setAttribute('aria-label', studyRevealed ? `${item.english}: ${item.turkish}. Türkçeyi gizlemek için karta dokun.` : `${item.english}. Türkçe anlamını görmek için karta dokun.`);
+  $('#studyPrev').disabled = studyIndex === 0;
+  $('#studyNext').disabled = studyIndex >= studyQueue.length - 1;
   $('#studyActions').classList.toggle('hidden', !studyRevealed);
-  $('#studyCard').classList.remove('hidden');
+  card.classList.remove('hidden');
   $('#studyFinish').classList.add('hidden');
 }
 
@@ -850,6 +890,14 @@ function advanceStudy(known) {
     $('#studyProgress').textContent = `${studyQueue.length} / ${studyQueue.length} kelime`;
     return;
   }
+  renderStudyCard();
+}
+
+function moveStudyCard(step) {
+  const target = studyIndex + step;
+  if (target < 0 || target >= studyQueue.length) return;
+  studyIndex = target;
+  studyRevealed = false;
   renderStudyCard();
 }
 
@@ -1319,7 +1367,9 @@ $('#inlineSaveWord').addEventListener('click', toggleSavedWord);
 $('#openStudyWords').addEventListener('click', openStudyWords);
 $('#closeStudy').addEventListener('click', closeStudyWords);
 $('#studyBackdrop').addEventListener('click', (event) => { if (event.target === $('#studyBackdrop')) closeStudyWords(); });
-$('#revealStudy').addEventListener('click', () => { studyRevealed = true; renderStudyCard(); });
+$('#studyCard').addEventListener('click', () => { studyRevealed = !studyRevealed; renderStudyCard(); });
+$('#studyPrev').addEventListener('click', () => moveStudyCard(-1));
+$('#studyNext').addEventListener('click', () => moveStudyCard(1));
 $('#studyAgain').addEventListener('click', () => advanceStudy(false));
 $('#studyKnown').addEventListener('click', () => advanceStudy(true));
 $('#restartStudy').addEventListener('click', openStudyWords);
