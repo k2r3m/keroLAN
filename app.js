@@ -576,6 +576,9 @@ const translations = {
   friday:'cuma', deniz:'Deniz', train:'tren', visit:'ziyaret etmek', cousin:'kuzen', another:'başka', town:'kasaba', checks:'kontrol eder', departure:'kalkış', time:'zaman', finds:'bulur', seat:'koltuk', window:'pencere', trip:'yolculuk', fields:'tarlalar', villages:'köyler', wide:'geniş', river:'nehir', pass:'geçmek', child:'çocuk', aisle:'koridor', points:'işaret eder', flock:'sürü', birds:'kuşlar', writes:'yazar', names:'isimler', notebook:'defter', when:'ne zaman', stops:'durur', waiting:'bekliyor', platform:'peron', walk:'yürümek', bakery:'fırın', route:'rota', old:'eski', enjoys:'keyif alır', ride:'yolculuk', home:'ev',
   waves:'el sallar', feel:'hissetmek', ready:'hazır', learns:'öğrenir', rose:'gül', voice:'ses', better:'daha iyi', trick:'hile', become:'olmak', friends:'arkadaşlar', stories:'hikâyeler', proud:'gururlu', cat:'kedi', safe:'güvenli', rainbows:'gökkuşakları', behind:'arkasında', front:'önünde', we:'biz', planting:'dikmek', as:'kadar / gibi', farms:'çiftlikler', sun:'güneş'
 };
+Object.assign(translations, {
+  already:'zaten', ambitious:'hırslı', arda:'Arda', arrives:'varır', best:'en iyi', brief:'kısa', built:'inşa etti', busy:'yoğun', caf:'kafe', café:'kafe', calmly:'sakince', careful:'dikkatli', carefully:'dikkatlice', chooses:'seçer', chores:'ev işleri', color:'renk', common:'yaygın', created:'oluşturdu', decides:'karar verir', demonstrates:'gösterir', derya:'Derya', difficult:'zor', divided:'ayırdı', ece:'Ece', emir:'Emir', essentials:'temel ihtiyaçlar', every:'her', everything:'her şey', flat:'daire', friendlier:'daha cana yakın', given:'verilen', happy:'mutlu', heavier:'daha ağır', himself:'kendisi', hungry:'aç', improved:'geliştirdi', instead:'yerine', introduces:'tanıştırır', invites:'davet eder', knew:'biliyordu', kerem:'Kerem', laundry:'çamaşırlar', less:'daha az', letting:'izin verme', likes:'sever', living:'yaşamak', local:'yerel', losing:'kaybetmek', lot:'çok miktar', main:'ana', manageable:'yönetilebilir', modest:'mütevazı', monday:'pazartesi', moving:'taşınma', neighborhood:'mahalle', nobody:'hiç kimse', off:'kapalı', once:'bir kez', or:'veya', outside:'dışarıda', over:'üzerinde', pieces:'parçalar', poor:'yetersiz', priorities:'öncelikler', raised:'yetiştirdi', rather:'oldukça', realistic:'gerçekçi', reclaimed:'geri kazandı', residents:'sakinler', routine:'rutin', seemed:'görünüyordu', selin:'Selin', several:'birkaç', shared:'paylaştı', should:'-malı / -meli', steadily:'düzenli biçimde', than:'-den daha', then:'sonra', three:'üç', timer:'zamanlayıcı', toast:'kızarmış ekmek', unexpected:'beklenmedik', unexpectedly:'beklenmedik şekilde', unnecessary:'gereksiz', unpacking:'kutuları açma', untidy:'dağınık', unused:'kullanılmayan', upstairs:'üst katta', welcome:'hoş geldin', who:'kim', why:'neden', without:'olmadan', wonderful:'harika', workday:'iş günü', worried:'endişeli', yet:'henüz', zeynep:'Zeynep'
+});
 const levelOrder = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5 };
 const vocabularyEntries = Array.isArray(window.KEROLAN_VOCABULARY) ? window.KEROLAN_VOCABULARY : [];
 const vocabularyIndex = new Map(vocabularyEntries.map((entry) => [entry.word.toLocaleLowerCase('en-US'), entry]));
@@ -613,9 +616,16 @@ const toast = $('#toast');
 
 function cleanWord(raw) { return raw.replace(/[“”".,!?;:()[\]{}]/g, '').toLowerCase(); }
 function displayWord(raw) { return raw.replace(/[“”".,!?;:()[\]{}]/g, ''); }
+function shuffled(items) {
+  const result = [...items];
+  for (let index = result.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [result[index], result[swapIndex]] = [result[swapIndex], result[index]];
+  }
+  return result;
+}
 function createGameRound(mode) {
-  return (gameWordPacks[mode] || []).map((word) => vocabularyIndex.get(word)).filter((entry) => entry?.definition)
-    .sort(() => Math.random() - 0.5).slice(0, 10)
+  return shuffled((gameWordPacks[mode] || []).map((word) => vocabularyIndex.get(word)).filter((entry) => entry?.definition)).slice(0, 10)
     .map((entry) => ({ letter: entry.word.slice(0, 1).toLocaleUpperCase('en-US'), answer: entry.word.toLocaleLowerCase('en-US'), clue: entry.definition, clueTr: gameClueTranslations[entry.word], level: entry.level }));
 }
 function translationFor(raw) {
@@ -696,7 +706,8 @@ function setWord(raw, button, sentenceElement = null) {
   const english = displayWord(raw);
   if (!english) return;
   const turkish = translationFor(raw);
-  currentWord = { english, turkish };
+  const entry = vocabularyIndex.get(cleanWord(raw));
+  currentWord = { english, turkish, level: entry?.level || '', type: entry?.type || '' };
   document.querySelectorAll('.word-token.selected').forEach((el) => el.classList.remove('selected'));
   if (button) button.classList.add('selected');
   $('#wordPlaceholder').classList.add('hidden');
@@ -851,6 +862,8 @@ function renderStudyCard() {
   $('#studyIllustrationBack').textContent = visual.emoji;
   $('#studyArtLabel').textContent = visual.label;
   $('#studyArtLabelBack').textContent = visual.label;
+  $('#studyLevel').textContent = item.level || '—';
+  $('#studyLevelBack').textContent = item.level || '—';
   card.dataset.theme = visual.theme;
   card.classList.toggle('is-flipped', studyRevealed);
   card.setAttribute('aria-expanded', String(studyRevealed));
@@ -867,7 +880,10 @@ function openStudyWords() {
     showToast('Önce bir hikâyede kelimeye dokunup “Öğren” seç.');
     return;
   }
-  studyQueue = [...savedWords];
+  studyQueue = shuffled(savedWords.map((word) => {
+    const entry = vocabularyIndex.get(word.english.toLocaleLowerCase('en-US'));
+    return { ...word, level: word.level || entry?.level || '', type: word.type || entry?.type || '' };
+  }));
   studyIndex = 0;
   studyKnown = 0;
   studyAgain = 0;
@@ -1083,6 +1099,14 @@ function resetGame() {
   $('#gameMic').classList.remove('listening');
   $('#gameTitle').textContent = `${gameModeLabels[gameLevel]} turu`;
   $('#micNote').textContent = 'Yazmak varsayılan. Mikrofonu istersen kullanabilirsin.';
+  if (!gameRound.length) {
+    $('#questionPanel').classList.add('hidden');
+    $('#gameFinish').classList.remove('hidden');
+    $('#finishTitle').textContent = 'Sorular yüklenemedi';
+    $('#finishText').textContent = 'Kelime listesi açılamadı. Sayfayı yenileyip yeniden dene.';
+    $('#retrySkipped').classList.add('hidden');
+    return;
+  }
   renderGame();
 }
 
